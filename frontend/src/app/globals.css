@@ -4,21 +4,21 @@
   --background: #ffffff;
   --foreground: #0f172a;
   --muted: #fffcf8;
-  --muted-foreground: #64748b;
+  --muted-foreground: #334155;
   --card: #ffffff;
-  --border: rgba(255, 140, 0, 0.25);
+  --border: rgba(255, 140, 0, 0.28);
   --primary: #ff9900;
   --primary-foreground: #ffffff;
   --accent: #ff7700;
   --glow: rgba(255, 153, 0, 0.25);
-  --secondary-text: #334155;
+  --secondary-text: #1e293b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
+  --color-muted-foreground: var(--color-secondary-text);
   --color-card: var(--card);
   --color-border: var(--border);
   --color-primary: var(--primary);
@@ -60,17 +60,17 @@ body {
   color: #000;
 }
 
-/* Theme-aware text */
+/* High Contrast Dark Typography */
 .pai-heading {
   color: #0f172a;
 }
 
 .pai-subtext {
-  color: #334155;
+  color: #1e293b;
 }
 
 .pai-muted {
-  color: #64748b;
+  color: #334155;
 }
 
 .pai-surface {
@@ -112,7 +112,7 @@ body {
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 70%);
 }
 
-/* 100% Solid White Navbar Background */
+/* Fixed Solid White Navbar Background */
 .pai-nav-shell {
   position: relative;
   overflow: visible;

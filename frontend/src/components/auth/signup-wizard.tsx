@@ -112,10 +112,10 @@ function SignupWizardInner() {
   };
 
   return (
-    <Card className="rounded-3xl border border-[#ff9900]/30 bg-[#ffffff] dark:bg-[#161927] shadow-xl p-2 text-slate-800 dark:text-white">
+    <Card className="rounded-3xl border border-[#ff9900]/30 bg-[#ffffff] shadow-2xl p-2 text-slate-900">
       <CardHeader className="text-center pb-2">
-        <CardTitle className="text-2xl font-extrabold text-slate-900 dark:text-white">Create your account</CardTitle>
-        <CardDescription className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+        <CardTitle className="text-2xl font-black text-slate-900">Create your account</CardTitle>
+        <CardDescription className="text-xs text-slate-600 font-bold">
           {selectedDomain
             ? `Enrolling in: ${selectedDomain.title}`
             : "Start your internship journey in 2 easy steps"}
@@ -130,7 +130,7 @@ function SignupWizardInner() {
                 className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                   i <= step
                     ? "bg-[#ff9900] text-white shadow-md"
-                    : "bg-slate-100 dark:bg-white/10 text-slate-400"
+                    : "bg-slate-100 text-slate-400"
                 }`}
               >
                 {i < step ? <Check className="h-4 w-4" /> : i + 1}
@@ -138,7 +138,7 @@ function SignupWizardInner() {
               <span className={`hidden sm:inline text-xs font-bold ${i <= step ? "text-[#ff7700]" : "text-slate-400"}`}>
                 {label}
               </span>
-              {i < STEPS.length - 1 && <div className="h-0.5 w-6 bg-slate-200 dark:bg-white/10" />}
+              {i < STEPS.length - 1 && <div className="h-0.5 w-6 bg-slate-200" />}
             </div>
           ))}
         </div>
@@ -154,51 +154,51 @@ function SignupWizardInner() {
                 className="space-y-4"
               >
                 <div className="space-y-1.5">
-                  <Label htmlFor="name" className="text-xs font-bold text-slate-700 dark:text-slate-300">Full Name *</Label>
+                  <Label htmlFor="name" className="text-xs font-bold text-slate-800">Full Name *</Label>
                   <Input
                     id="name"
                     placeholder="Rahul Kumar"
-                    className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-sm focus:border-[#ff9900] h-10"
+                    className="rounded-xl border border-slate-300 bg-slate-50 text-slate-900 font-semibold text-sm focus:border-[#ff9900] h-10"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="email" className="text-xs font-bold text-slate-700 dark:text-slate-300">Email *</Label>
+                  <Label htmlFor="email" className="text-xs font-bold text-slate-800">Email *</Label>
                   <Input
                     id="email"
                     type="email"
                     placeholder="you@email.com"
-                    className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-sm focus:border-[#ff9900] h-10"
+                    className="rounded-xl border border-slate-300 bg-slate-50 text-slate-900 font-semibold text-sm focus:border-[#ff9900] h-10"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="phone" className="text-xs font-bold text-slate-700 dark:text-slate-300">Phone Number *</Label>
+                  <Label htmlFor="phone" className="text-xs font-bold text-slate-800">Phone Number *</Label>
                   <Input
                     id="phone"
                     placeholder="10-digit mobile"
-                    className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-sm focus:border-[#ff9900] h-10"
+                    className="rounded-xl border border-slate-300 bg-slate-50 text-slate-900 font-semibold text-sm focus:border-[#ff9900] h-10"
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   />
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="pass" className="text-xs font-bold text-slate-700 dark:text-slate-300">Password *</Label>
+                    <Label htmlFor="pass" className="text-xs font-bold text-slate-800">Password *</Label>
                     <div className="relative">
                       <Input
                         id="pass"
                         type={showPassword ? "text" : "password"}
                         placeholder="Min 8 chars"
-                        className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-sm focus:border-[#ff9900] h-10 pr-10"
+                        className="rounded-xl border border-slate-300 bg-slate-50 text-slate-900 font-semibold text-sm focus:border-[#ff9900] h-10 pr-10"
                         value={form.password}
                         onChange={(e) => setForm({ ...form, password: e.target.value })}
                       />
                       <button
                         type="button"
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-900"
                         onClick={() => setShowPassword(!showPassword)}
                       >
                         {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -206,12 +206,12 @@ function SignupWizardInner() {
                     </div>
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="cpass" className="text-xs font-bold text-slate-700 dark:text-slate-300">Confirm *</Label>
+                    <Label htmlFor="cpass" className="text-xs font-bold text-slate-800">Confirm *</Label>
                     <Input
                       id="cpass"
                       type="password"
                       placeholder="Repeat pass"
-                      className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-sm focus:border-[#ff9900] h-10"
+                      className="rounded-xl border border-slate-300 bg-slate-50 text-slate-900 font-semibold text-sm focus:border-[#ff9900] h-10"
                       value={form.confirmPassword}
                       onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
                     />
@@ -221,7 +221,7 @@ function SignupWizardInner() {
                   type="button"
                   variant="accent"
                   size="lg"
-                  className="w-full font-extrabold h-11 shadow-md mt-2"
+                  className="w-full font-black h-11 shadow-md mt-2"
                   onClick={nextStep}
                 >
                   Continue to Education <ChevronRight className="h-4 w-4 ml-1" />
@@ -238,11 +238,11 @@ function SignupWizardInner() {
                 className="space-y-4"
               >
                 <div className="space-y-1.5">
-                  <Label htmlFor="college" className="text-xs font-bold text-slate-700 dark:text-slate-300">College / Institute *</Label>
+                  <Label htmlFor="college" className="text-xs font-bold text-slate-800">College / Institute *</Label>
                   <Input
                     id="college"
                     placeholder="Full College Name"
-                    className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-sm focus:border-[#ff9900] h-10"
+                    className="rounded-xl border border-slate-300 bg-slate-50 text-slate-900 font-semibold text-sm focus:border-[#ff9900] h-10"
                     value={form.college}
                     onChange={(e) => setForm({ ...form, college: e.target.value })}
                   />
@@ -250,21 +250,21 @@ function SignupWizardInner() {
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="degree" className="text-xs font-bold text-slate-700 dark:text-slate-300">Degree *</Label>
+                    <Label htmlFor="degree" className="text-xs font-bold text-slate-800">Degree *</Label>
                     <Input
                       id="degree"
                       placeholder="B.Tech, BCA, MCA..."
-                      className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-sm focus:border-[#ff9900] h-10"
+                      className="rounded-xl border border-slate-300 bg-slate-50 text-slate-900 font-semibold text-sm focus:border-[#ff9900] h-10"
                       value={form.degree}
                       onChange={(e) => setForm({ ...form, degree: e.target.value })}
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="branch" className="text-xs font-bold text-slate-700 dark:text-slate-300">Branch *</Label>
+                    <Label htmlFor="branch" className="text-xs font-bold text-slate-800">Branch *</Label>
                     <Input
                       id="branch"
                       placeholder="CSE, IT, ECE..."
-                      className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-sm focus:border-[#ff9900] h-10"
+                      className="rounded-xl border border-slate-300 bg-slate-50 text-slate-900 font-semibold text-sm focus:border-[#ff9900] h-10"
                       value={form.branch}
                       onChange={(e) => setForm({ ...form, branch: e.target.value })}
                     />
@@ -273,22 +273,22 @@ function SignupWizardInner() {
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="year" className="text-xs font-bold text-slate-700 dark:text-slate-300">Current Year *</Label>
+                    <Label htmlFor="year" className="text-xs font-bold text-slate-800">Current Year *</Label>
                     <Input
                       id="year"
                       placeholder="1st, 2nd, 3rd, 4th..."
-                      className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-sm focus:border-[#ff9900] h-10"
+                      className="rounded-xl border border-slate-300 bg-slate-50 text-slate-900 font-semibold text-sm focus:border-[#ff9900] h-10"
                       value={form.year}
                       onChange={(e) => setForm({ ...form, year: e.target.value })}
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="domain" className="text-xs font-bold text-slate-700 dark:text-slate-300">Internship Track</Label>
+                    <Label htmlFor="domain" className="text-xs font-bold text-slate-800">Internship Track</Label>
                     <select
                       id="domain"
                       value={form.internshipDomain}
                       onChange={(e) => setForm({ ...form, internshipDomain: e.target.value })}
-                      className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#14162a] px-3 py-2 text-sm text-slate-800 dark:text-white focus:border-[#ff9900] focus:outline-none transition h-10"
+                      className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 font-semibold focus:border-[#ff9900] focus:outline-none transition h-10"
                     >
                       <option value="">Select a track</option>
                       {INTERNSHIP_DOMAINS.map((d) => (
@@ -304,7 +304,7 @@ function SignupWizardInner() {
                   <Button
                     type="button"
                     variant="outline"
-                    className="flex-1 font-bold h-11"
+                    className="flex-1 font-bold h-11 text-slate-800 border-slate-300"
                     onClick={() => setStep(0)}
                   >
                     <ChevronLeft className="h-4 w-4 mr-1" /> Back
@@ -312,7 +312,7 @@ function SignupWizardInner() {
                   <Button
                     type="submit"
                     variant="accent"
-                    className="flex-1 font-extrabold h-11 shadow-md"
+                    className="flex-1 font-black h-11 shadow-md"
                     disabled={loading}
                   >
                     {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Complete Register"}
@@ -323,9 +323,9 @@ function SignupWizardInner() {
           </AnimatePresence>
         </form>
 
-        <p className="text-center text-xs text-slate-500 dark:text-slate-400 pt-4 font-medium">
+        <p className="text-center text-xs text-slate-600 pt-4 font-bold">
           Already have an account?{" "}
-          <Link href="/login" className="text-[#ff7700] hover:underline font-bold">
+          <Link href="/login" className="text-[#ff7700] hover:underline font-extrabold">
             Sign in
           </Link>
         </p>
