@@ -10,7 +10,7 @@ export function WhyInternship() {
     <section className="px-4 py-20 bg-[#ffffff] pai-page-bg text-slate-800">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#ff7700]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#2563eb]">
             Career Advantage
           </p>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
@@ -20,18 +20,18 @@ export function WhyInternship() {
 
         <div className="grid gap-8 lg:grid-cols-2">
           <div className="space-y-4">
-            <h3 className="text-base font-black text-[#ff7700]">With Practical Training & Internships</h3>
+            <h3 className="text-base font-black text-[#2563eb]">With Practical Training & Internships</h3>
             {WHY_INTERNSHIP.withExp.map((item) => (
               <motion.div
                 key={item.title}
                 whileInView={{ opacity: 1, x: 0 }}
                 initial={{ opacity: 0, x: -12 }}
                 viewport={{ once: true }}
-                className="rounded-xl border border-[#ff9900]/30 bg-white p-4 shadow-sm"
+                className="rounded-xl border border-[#2563eb]/25 bg-white p-4 shadow-sm"
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <p className="font-bold text-slate-900 text-sm">{item.title}</p>
-                  <span className="text-lg font-black text-[#ff7700]">{item.stat}</span>
+                  <span className="text-lg font-black text-[#2563eb]">{item.stat}</span>
                 </div>
                 <p className="mt-1 text-xs text-slate-600 font-medium leading-relaxed">{item.desc}</p>
               </motion.div>

@@ -11,13 +11,13 @@ export function ForColleges() {
     <section className="px-4 py-20">
       <div className="mx-auto max-w-7xl">
         <div className="pai-gradient-border overflow-hidden rounded-3xl">
-          <div className="grid gap-8 bg-[#14162a]/90 p-8 md:grid-cols-2 md:p-12">
+          <div className="grid gap-8 bg-[#0f172a]/95 p-8 md:grid-cols-2 md:p-12">
             <div>
-              <Building2 className="h-10 w-10 text-[#ffa800]" />
+              <Building2 className="h-10 w-10 text-[#00c6ff]" />
               <h2 className="mt-4 text-2xl font-bold text-white md:text-3xl">
                 For Colleges & Placement Cells
               </h2>
-              <p className="mt-3 text-amber-100/90">
+              <p className="mt-3 text-slate-200">
                 Partner with {SITE_CONFIG.name} for structured online internships your students
                 can complete with verifiable certificates and transparent fees.
               </p>
@@ -32,9 +32,9 @@ export function ForColleges() {
                   initial={{ opacity: 0, x: 8 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  className="flex gap-3 text-sm text-amber-100/90"
+                  className="flex gap-3 text-sm text-slate-200"
                 >
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#ffa800]" />
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#00c6ff]" />
                   {line}
                 </motion.li>
               ))}

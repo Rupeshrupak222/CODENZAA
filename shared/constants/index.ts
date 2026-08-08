@@ -1,5 +1,5 @@
-export const APP_NAME = "Plus Alpha Intern";
-export const APP_TAGLINE = "AI-Powered Internships, Learning & Certification";
+export const APP_NAME = "Codenza";
+export const APP_TAGLINE = "AI • Software • Solutions";
 
 export const DOMAINS = [
   "Web Development",

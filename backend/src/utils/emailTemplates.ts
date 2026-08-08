@@ -2,7 +2,7 @@ import { FRONTEND_URL } from "../config/runtime.js";
 
 const brandColor = "#6366f1";
 const clientUrl = FRONTEND_URL;
-const supportEmail = process.env.SUPPORT_EMAIL || "plusalphaintern@gmail.com";
+const supportEmail = process.env.SUPPORT_EMAIL || "rupeshrupak609@gmail.com";
 
 const baseLayout = (content: string) => `
 <!DOCTYPE html>
@@ -13,14 +13,14 @@ const baseLayout = (content: string) => `
     <tr><td align="center">
       <table width="560" cellpadding="0" cellspacing="0" style="background:rgba(255,255,255,0.03);border:1px solid rgba(99,102,241,0.3);border-radius:16px;overflow:hidden;backdrop-filter:blur(10px);">
         <tr><td style="background:linear-gradient(135deg,${brandColor},#a855f7);padding:28px 32px;text-align:center;">
-          <h1 style="margin:0;color:#fff;font-size:22px;font-weight:700;">Plus Alpha Intern</h1>
-          <p style="margin:8px 0 0;color:rgba(255,255,255,0.85);font-size:13px;">Your gateway to real-world internships</p>
+          <h1 style="margin:0;color:#fff;font-size:22px;font-weight:700;">Codenza</h1>
+          <p style="margin:8px 0 0;color:rgba(255,255,255,0.85);font-size:13px;">AI • Software • Solutions</p>
         </td></tr>
         <tr><td style="padding:32px;color:#e4e4e7;font-size:15px;line-height:1.6;">
           ${content}
         </td></tr>
         <tr><td style="padding:20px 32px;border-top:1px solid rgba(255,255,255,0.08);text-align:center;">
-          <p style="margin:0;color:#71717a;font-size:12px;">© ${new Date().getFullYear()} Plus Alpha Intern · <a href="mailto:${supportEmail}" style="color:${brandColor};">${supportEmail}</a></p>
+          <p style="margin:0;color:#71717a;font-size:12px;">© ${new Date().getFullYear()} Codenza · <a href="mailto:${supportEmail}" style="color:${brandColor};">${supportEmail}</a></p>
         </td></tr>
       </table>
     </td></tr>
@@ -36,7 +36,7 @@ export const welcomeEmailHtml = (params: {
 }) =>
   baseLayout(`
     <h2 style="color:#fff;margin:0 0 16px;">Welcome aboard, ${params.name}! 🚀</h2>
-    <p>Your account on <strong style="color:${brandColor};">Plus Alpha Intern</strong> is ready. Here are your login details — keep this email safe.</p>
+    <p>Your account on <strong style="color:${brandColor};">Codenza</strong> is ready. Here are your login details — keep this email safe.</p>
     <table width="100%" style="margin:20px 0;background:rgba(99,102,241,0.12);border-radius:12px;border:1px solid rgba(99,102,241,0.25);">
       <tr><td style="padding:16px 20px;">
         <p style="margin:0 0 8px;color:#a1a1aa;font-size:12px;text-transform:uppercase;">Login Email</p>

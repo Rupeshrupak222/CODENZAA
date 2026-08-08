@@ -20,8 +20,8 @@ export function BrandLogo({
           <span className="pai-brand-text text-sm font-black leading-tight tracking-tight md:text-[1.05rem]">
             {SITE_CONFIG.name}
           </span>
-          <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff7700]">
-            Learn · Build · Certify
+          <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#2563eb]">
+            AI · Software · Solutions
           </span>
         </div>
       )}

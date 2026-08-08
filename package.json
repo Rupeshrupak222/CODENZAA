@@ -2,7 +2,7 @@
   "name": "plus-alpha-intern",
   "version": "1.0.0",
   "private": true,
-  "description": "Plus Alpha Intern — AI internship & learning platform",
+  "description": "Codenza — AI & Software Solutions platform",
   "scripts": {
     "dev:frontend": "npm run dev --prefix frontend",
     "dev:backend": "npm run dev --prefix backend",

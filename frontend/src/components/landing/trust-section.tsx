@@ -8,10 +8,10 @@ const icons = [GraduationCap, Shield, FileCheck, Eye];
 
 export function TrustSection() {
   return (
-    <section className="py-16 bg-[#ffffff] pai-page-bg border-y border-[#ff9900]/20 text-slate-800 overflow-hidden">
+    <section className="py-16 bg-[#ffffff] pai-page-bg border-y border-[#2563eb]/20 text-slate-800 overflow-hidden">
       {/* 500+ Hiring Partners Marquee Banner */}
       <div className="mx-auto max-w-7xl px-4 text-center mb-10">
-        <p className="text-xs font-bold uppercase tracking-widest text-[#ff7700] mb-2 flex items-center justify-center gap-2">
+        <p className="text-xs font-bold uppercase tracking-widest text-[#2563eb] mb-2 flex items-center justify-center gap-2">
           <Building2 className="h-4 w-4" />
           Our Students Placed At
         </p>
@@ -24,12 +24,12 @@ export function TrustSection() {
       </div>
 
       {/* Infinite Scrolling Logo Marquee */}
-      <div className="relative w-full overflow-hidden py-4 mb-14 bg-white border-y border-[#ff9900]/20 shadow-sm">
+      <div className="relative w-full overflow-hidden py-4 mb-14 bg-white border-y border-[#2563eb]/20 shadow-sm">
         <div className="flex w-max gap-8 animate-marquee">
           {[...TRUSTED_COMPANIES, ...TRUSTED_COMPANIES].map((comp, idx) => (
             <div
               key={comp.name + idx}
-              className="flex items-center gap-3 px-5 py-2.5 rounded-full bg-slate-50 border border-[#ff9900]/25 hover:border-[#ff9900] transition shrink-0 shadow-sm"
+              className="flex items-center gap-3 px-5 py-2.5 rounded-full bg-slate-50 border border-[#2563eb]/25 hover:border-[#2563eb] transition shrink-0 shadow-sm"
             >
               <img src={comp.icon} alt={comp.name} className="h-5 w-5 object-contain" />
               <span className="text-xs font-bold text-slate-700">{comp.name}</span>
@@ -41,14 +41,14 @@ export function TrustSection() {
       {/* Student-First Benefits Grid */}
       <div className="mx-auto max-w-7xl px-4">
         <div className="mb-10 text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#ff7700]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#2563eb]">
             Student-First Career Support
           </p>
           <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
-            Why Students & Colleges Trust Plus Alpha Intern
+            Why Students & Colleges Trust Codenza
           </h3>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-600 font-medium">
-            Powered by <strong className="text-[#ff7700] font-black">{SITE_CONFIG.poweredBy}</strong> — structured industry programs, UGC degree counseling, and 100% placement support.
+            Powered by <strong className="text-[#2563eb] font-black">{SITE_CONFIG.poweredBy}</strong> — structured industry programs, UGC degree counseling, and 100% placement support.
           </p>
         </div>
 
@@ -61,9 +61,9 @@ export function TrustSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 initial={{ opacity: 0, y: 12 }}
                 viewport={{ once: true }}
-                className="rounded-2xl border border-[#ff9900]/25 bg-white p-6 hover:border-[#ff9900] transition shadow-md"
+                className="rounded-2xl border border-[#2563eb]/25 bg-white p-6 hover:border-[#2563eb] transition shadow-md"
               >
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#ff9900]/10 border border-[#ff9900]/30 text-[#ff7700]">
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#2563eb]/10 border border-[#2563eb]/30 text-[#2563eb]">
                   <Icon className="h-6 w-6" />
                 </div>
                 <h4 className="font-black text-slate-900 text-base">{b.title}</h4>

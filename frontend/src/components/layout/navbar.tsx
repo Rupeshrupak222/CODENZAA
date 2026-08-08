@@ -133,7 +133,7 @@ export function Navbar() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-[#ffffff] border-b border-[#ff9900]/25 text-slate-800 shadow-md">
+    <header className="fixed inset-x-0 top-0 z-50 bg-[#ffffff] border-b border-[#2563eb]/20 text-slate-800 shadow-md">
       {/* ================= FIRST ROW (BRAND + QUICK SERVICES + AUTH) ================= */}
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-5 md:px-6 lg:px-8 gap-3">
         {/* Brand & Mobile Hamburger Toggle */}
@@ -141,7 +141,7 @@ export function Navbar() {
           <Button
             variant="ghost"
             size="icon"
-            className="text-slate-700 lg:hidden shrink-0 h-9 w-9 hover:bg-[#ff9900]/10 hover:text-[#ff7700]"
+            className="text-slate-700 lg:hidden shrink-0 h-9 w-9 hover:bg-[#2563eb]/10 hover:text-[#2563eb]"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
           >
@@ -161,11 +161,11 @@ export function Navbar() {
                 className={cn(
                   "flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-bold transition-colors",
                   isActive(nav.href)
-                    ? "bg-[#ff9900]/15 text-[#ff7700]"
-                    : "text-slate-700 hover:text-[#ff7700] hover:bg-[#ff9900]/10"
+                    ? "bg-[#2563eb]/15 text-[#2563eb]"
+                    : "text-slate-700 hover:text-[#2563eb] hover:bg-[#2563eb]/10"
                 )}
               >
-                <Icon className="h-4 w-4 text-[#ff9900]" />
+                <Icon className="h-4 w-4 text-[#2563eb]" />
                 <span>{nav.label}</span>
               </Link>
             );
@@ -176,7 +176,7 @@ export function Navbar() {
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <Link
             href={submitTaskHref}
-            className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full border border-[#ff9900]/40 bg-gradient-to-r from-[#ff9900]/10 to-[#ff7700]/10 text-xs sm:text-sm font-bold text-[#ff7700] hover:bg-[#ff9900] hover:text-white transition shadow-sm"
+            className="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-full border border-[#2563eb]/40 bg-gradient-to-r from-[#00c6ff]/15 to-[#2563eb]/15 text-xs sm:text-sm font-bold text-[#2563eb] hover:bg-[#2563eb] hover:text-white transition shadow-sm"
           >
             Submit Task
           </Link>
@@ -186,7 +186,7 @@ export function Navbar() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="w-9 h-9 rounded-full border border-[#ff9900]/30 bg-[#ff9900]/10 text-[#ff7700] font-bold"
+                className="w-9 h-9 rounded-full border border-[#2563eb]/30 bg-[#2563eb]/10 text-[#2563eb] font-bold"
                 onClick={() => setProfileOpen((o) => !o)}
                 aria-label="Account menu"
               >
@@ -200,18 +200,18 @@ export function Navbar() {
                     exit={{ opacity: 0, y: 8 }}
                     transition={{ duration: 0.15 }}
                     role="menu"
-                    className="absolute right-0 top-[calc(100%+0.5rem)] z-[1000] min-w-[180px] rounded-2xl border border-[#ff9900]/30 bg-[#ffffff] p-1.5 shadow-xl text-slate-800"
+                    className="absolute right-0 top-[calc(100%+0.5rem)] z-[1000] min-w-[180px] rounded-2xl border border-[#2563eb]/25 bg-[#ffffff] p-1.5 shadow-xl text-slate-800"
                   >
                     <Link
                       href="/dashboard"
-                      className="block rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[#ff9900]/10 hover:text-[#ff7700]"
+                      className="block rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[#2563eb]/10 hover:text-[#2563eb]"
                       onClick={() => setProfileOpen(false)}
                     >
                       Dashboard
                     </Link>
                     <button
                       type="button"
-                      className="mt-1 block w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold text-slate-700 hover:bg-[#ff9900]/10 hover:text-[#ff7700]"
+                      className="mt-1 block w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold text-slate-700 hover:bg-[#2563eb]/10 hover:text-[#2563eb]"
                       onClick={() => {
                         setProfileOpen(false);
                         logout();
@@ -226,7 +226,7 @@ export function Navbar() {
           ) : (
             <div className="flex items-center gap-1.5 whitespace-nowrap shrink-0">
               <Link href="/login">
-                <Button variant="ghost" size="sm" className="text-slate-700 hover:text-[#ff7700] h-9 px-3 text-xs sm:text-sm font-bold hover:bg-[#ff9900]/10">
+                <Button variant="ghost" size="sm" className="text-slate-700 hover:text-[#2563eb] h-9 px-3 text-xs sm:text-sm font-bold hover:bg-[#2563eb]/10">
                   Login
                 </Button>
               </Link>
@@ -241,12 +241,12 @@ export function Navbar() {
       </div>
 
       {/* ================= SECOND ROW (CATEGORY NAVIGATION - DESKTOP ONLY) ================= */}
-      <div className="hidden lg:block border-t border-[#ff9900]/20 bg-[#fffdfa] py-2">
+      <div className="hidden lg:block border-t border-[#2563eb]/15 bg-[#f8fafc] py-2">
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-5 xl:gap-8 px-4 flex-wrap text-sm font-bold">
-          <Link href="/" className="text-slate-700 hover:text-[#ff7700] transition-colors py-1">
+          <Link href="/" className="text-slate-700 hover:text-[#2563eb] transition-colors py-1">
             Home
           </Link>
-          <Link href="/about" className="text-slate-700 hover:text-[#ff7700] transition-colors py-1">
+          <Link href="/about" className="text-slate-700 hover:text-[#2563eb] transition-colors py-1">
             About
           </Link>
 
@@ -257,7 +257,7 @@ export function Navbar() {
               onMouseEnter={() => setActiveDropdown(cat.title)}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center gap-1 text-slate-700 hover:text-[#ff7700] transition-colors py-1">
+              <button className="flex items-center gap-1 text-slate-700 hover:text-[#2563eb] transition-colors py-1">
                 <span>{cat.title}</span>
                 <ChevronDown className="h-3.5 w-3.5 text-slate-400 group-hover:rotate-180 transition-transform" />
               </button>
@@ -269,13 +269,13 @@ export function Navbar() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 8 }}
                     transition={{ duration: 0.15 }}
-                    className="absolute top-full left-0 mt-1 min-w-[240px] bg-[#ffffff] border border-[#ff9900]/30 rounded-xl shadow-2xl p-2 z-50"
+                    className="absolute top-full left-0 mt-1 min-w-[240px] bg-[#ffffff] border border-[#2563eb]/25 rounded-xl shadow-2xl p-2 z-50"
                   >
                     {cat.items.map((item) => (
                       <Link
                         key={item.label}
                         href={item.href}
-                        className="block rounded-lg px-3 py-2 text-xs font-bold text-slate-700 hover:bg-[#ff9900]/10 hover:text-[#ff7700] transition-colors"
+                        className="block rounded-lg px-3 py-2 text-xs font-bold text-slate-700 hover:bg-[#2563eb]/10 hover:text-[#2563eb] transition-colors"
                       >
                         {item.label}
                       </Link>
@@ -308,7 +308,7 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="fixed inset-y-0 left-0 z-[70] flex w-[300px] max-w-[85vw] flex-col border-r border-[#ff9900]/30 bg-[#ffffff] text-slate-800 shadow-2xl lg:hidden"
+              className="fixed inset-y-0 left-0 z-[70] flex w-[300px] max-w-[85vw] flex-col border-r border-[#2563eb]/25 bg-[#ffffff] text-slate-800 shadow-2xl lg:hidden"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
@@ -317,7 +317,7 @@ export function Navbar() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-8 w-8 rounded-full border border-[#ff9900]/30 bg-[#ff9900]/10 text-[#ff7700]"
+                  className="h-8 w-8 rounded-full border border-[#2563eb]/30 bg-[#2563eb]/10 text-[#2563eb]"
                   onClick={() => setMobileOpen(false)}
                   aria-label="Close menu"
                 >
@@ -329,20 +329,20 @@ export function Navbar() {
               <div className="flex-1 space-y-3 overflow-y-auto p-4">
                 {/* Top Links */}
                 <div className="space-y-1">
-                  <p className="px-2 text-[11px] font-bold uppercase tracking-wider text-[#ff7700]">
+                  <p className="px-2 text-[11px] font-bold uppercase tracking-wider text-[#2563eb]">
                     Quick Navigation
                   </p>
-                  <Link href="/" className="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-[#ff9900]/10 hover:text-[#ff7700]" onClick={() => setMobileOpen(false)}>
+                  <Link href="/" className="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-[#2563eb]/10 hover:text-[#2563eb]" onClick={() => setMobileOpen(false)}>
                     Home
                   </Link>
-                  <Link href="/about" className="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-[#ff9900]/10 hover:text-[#ff7700]" onClick={() => setMobileOpen(false)}>
+                  <Link href="/about" className="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-[#2563eb]/10 hover:text-[#2563eb]" onClick={() => setMobileOpen(false)}>
                     About Us
                   </Link>
                   {topHeaderNav.map((nav) => (
                     <Link
                       key={nav.href}
                       href={nav.href}
-                      className="block rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-[#ff9900]/10 hover:text-[#ff7700]"
+                      className="block rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-[#2563eb]/10 hover:text-[#2563eb]"
                       onClick={() => setMobileOpen(false)}
                     >
                       {nav.label}
@@ -350,7 +350,7 @@ export function Navbar() {
                   ))}
                   <Link
                     href={submitTaskHref}
-                    className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#ff7700] bg-[#ff9900]/10 hover:bg-[#ff9900]/20"
+                    className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#2563eb] bg-[#2563eb]/10 hover:bg-[#2563eb]/20"
                     onClick={() => setMobileOpen(false)}
                   >
                     Submit Task
@@ -358,14 +358,14 @@ export function Navbar() {
                 </div>
 
                 <div className="border-t border-slate-200 pt-3 space-y-2">
-                  <p className="px-2 text-[11px] font-bold uppercase tracking-wider text-[#ff7700]">
+                  <p className="px-2 text-[11px] font-bold uppercase tracking-wider text-[#2563eb]">
                     Course Categories
                   </p>
 
                   {courseCategories.map((cat) => (
-                    <div key={cat.title} className="rounded-xl border border-[#ff9900]/20 bg-[#f8fafc] overflow-hidden">
+                    <div key={cat.title} className="rounded-xl border border-[#2563eb]/20 bg-[#f8fafc] overflow-hidden">
                       <button
-                        className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:text-[#ff7700]"
+                        className="w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:text-[#2563eb]"
                         onClick={() => setExpandedMobileCat(expandedMobileCat === cat.title ? null : cat.title)}
                       >
                         <span>{cat.title}</span>
@@ -373,12 +373,12 @@ export function Navbar() {
                       </button>
 
                       {expandedMobileCat === cat.title && (
-                        <div className="px-3 pb-2 pt-1 space-y-1 bg-[#ffffff] border-t border-[#ff9900]/15">
+                        <div className="px-3 pb-2 pt-1 space-y-1 bg-[#ffffff] border-t border-[#2563eb]/15">
                           {cat.items.map((item) => (
                             <Link
                               key={item.label}
                               href={item.href}
-                              className="block py-1.5 px-2 text-xs font-semibold text-slate-600 hover:text-[#ff7700]"
+                              className="block py-1.5 px-2 text-xs font-semibold text-slate-600 hover:text-[#2563eb]"
                               onClick={() => setMobileOpen(false)}
                             >
                               {item.label}
@@ -395,7 +395,7 @@ export function Navbar() {
               {!user && (
                 <div className="border-t border-slate-200 p-4 flex gap-2">
                   <Link href="/login" className="flex-1" onClick={() => setMobileOpen(false)}>
-                    <Button variant="outline" className="w-full text-slate-700 border-[#ff9900]/30 h-10 text-xs font-bold">
+                    <Button variant="outline" className="w-full text-slate-700 border-[#2563eb]/30 h-10 text-xs font-bold">
                       Login
                     </Button>
                   </Link>

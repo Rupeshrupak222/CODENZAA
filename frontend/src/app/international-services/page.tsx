@@ -11,21 +11,21 @@ export const metadata = {
 
 export default function InternationalServicesPage() {
   return (
-    <div className="min-h-screen pai-page-bg text-slate-800 dark:text-white flex flex-col transition-colors">
+    <div className="min-h-screen pai-page-bg text-slate-900 flex flex-col">
       <Navbar />
 
       <main className="flex-1 pt-32 pb-16 px-4">
         <div className="mx-auto max-w-7xl">
           {/* Header Banner */}
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#ff9900]/40 bg-[#ff9900]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#ff7700] mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#ff9900]/40 bg-[#ff9900]/10 px-4 py-1.5 text-xs font-black uppercase tracking-widest text-[#ff7700] mb-4 shadow-sm">
               <Globe className="h-4 w-4 text-[#ff9900]" />
               ASN Immigration Services Division
             </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
               International Services & <span className="text-[#ff7700]">Study Abroad</span>
             </h1>
-            <p className="mt-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base text-slate-700 font-bold leading-relaxed">
               Expand your career globally. Get comprehensive counseling for overseas university admissions, student visas, and international job placements in UK, USA, Canada, Europe, and Australia.
             </p>
           </div>
@@ -53,18 +53,18 @@ export default function InternationalServicesPage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-[#ff9900]/30 bg-white dark:bg-[#161927] p-6 hover:border-[#ff9900] transition shadow-md flex flex-col justify-between"
+                  className="rounded-2xl border border-[#ff9900]/30 bg-[#ffffff] p-6 hover:border-[#ff9900] transition shadow-md hover:shadow-xl flex flex-col justify-between"
                 >
                   <div>
                     <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#ff9900]/10 border border-[#ff9900]/30 text-[#ff7700]">
                       <Icon className="h-6 w-6" />
                     </div>
-                    <h3 className="text-lg font-black text-slate-900 dark:text-white">{item.title}</h3>
-                    <p className="mt-2 text-xs text-slate-600 dark:text-slate-400 font-medium leading-relaxed">{item.desc}</p>
+                    <h3 className="text-lg font-black text-slate-900">{item.title}</h3>
+                    <p className="mt-2 text-xs sm:text-sm text-slate-700 font-semibold leading-relaxed">{item.desc}</p>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-slate-100 dark:border-white/10">
+                  <div className="mt-6 pt-4 border-t border-slate-100">
                     <Link href="/contact">
-                      <Button variant="outline" size="sm" className="w-full border-[#ff9900]/40 text-[#ff7700] hover:bg-[#ff9900] hover:text-white font-bold text-xs">
+                      <Button variant="outline" size="sm" className="w-full border-[#ff9900]/40 text-[#ff7700] hover:bg-[#ff9900] hover:text-white font-extrabold text-xs shadow-sm">
                         Inquire Now <ArrowRight className="h-3.5 w-3.5 ml-1" />
                       </Button>
                     </Link>
@@ -75,9 +75,9 @@ export default function InternationalServicesPage() {
           </div>
 
           {/* Consultation Form Banner */}
-          <div className="rounded-3xl border border-[#ff9900]/30 bg-white dark:bg-[#161927] p-8 text-center shadow-lg">
-            <h3 className="text-2xl font-black text-slate-900 dark:text-white">Book Free Study Abroad Counseling</h3>
-            <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-xl mx-auto font-medium">
+          <div className="rounded-3xl border border-[#ff9900]/30 bg-[#ffffff] p-8 text-center shadow-lg">
+            <h3 className="text-2xl font-black text-slate-900">Book Free Study Abroad Counseling</h3>
+            <p className="mt-2 text-sm text-slate-700 max-w-xl mx-auto font-bold">
               Schedule a personalized session with certified study abroad advisors.
             </p>
             <div className="mt-6 flex justify-center">

@@ -29,7 +29,7 @@ export const sendEmail = async (
     return;
   }
   await transporter.sendMail({
-    from: process.env.EMAIL_FROM || "Plus Alpha Intern <noreply@plusalphaintern.com>",
+    from: process.env.EMAIL_FROM || "Codenza <noreply@codenza.com>",
     to,
     subject,
     html,
@@ -37,7 +37,7 @@ export const sendEmail = async (
 };
 
 export const sendOTPEmail = async (to: string, otp: string): Promise<void> => {
-  await sendEmail(to, "Verify your email — Plus Alpha Intern", otpEmailHtml(otp));
+  await sendEmail(to, "Verify your email — Codenza", otpEmailHtml(otp));
 };
 
 export const sendWelcomeEmail = async (params: {
@@ -49,7 +49,7 @@ export const sendWelcomeEmail = async (params: {
 }): Promise<void> => {
   await sendEmail(
     params.to,
-    "Welcome to Plus Alpha Intern 🚀",
+    "Welcome to Codenza 🚀",
     welcomeEmailHtml({
       name: params.name,
       email: params.email,
@@ -67,7 +67,7 @@ export const sendApprovalEmail = async (params: {
 }): Promise<void> => {
   await sendEmail(
     params.to,
-    "Your internship has been approved! 🎉 — Plus Alpha Intern",
+    "Your internship has been approved! 🎉 — Codenza",
     approvalEmailHtml({
       name: params.name,
       internshipDomain: params.internshipDomain,
@@ -83,7 +83,7 @@ export const sendResetPasswordEmail = async (params: {
 }): Promise<void> => {
   await sendEmail(
     params.to,
-    "Reset your password — Plus Alpha Intern",
+    "Reset your password — Codenza",
     resetPasswordEmailHtml({ name: params.name, resetUrl: params.resetUrl })
   );
 };

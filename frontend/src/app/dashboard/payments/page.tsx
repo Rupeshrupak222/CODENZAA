@@ -8,7 +8,7 @@ export default function DashboardPaymentsPage() {
     <div className="mx-auto max-w-2xl space-y-8">
       <div>
         <h1 className="text-2xl font-bold">
-          <span className="pai-brand-text">Plus Alpha Intern</span> — Payments
+          <span className="pai-brand-text">Codenza</span> — Payments
         </h1>
         <p className="mt-2 text-muted-foreground">
           Registration is free. Pay the full internship fee on{" "}

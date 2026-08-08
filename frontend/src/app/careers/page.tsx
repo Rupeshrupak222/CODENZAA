@@ -18,7 +18,7 @@ export default function CareersPage() {
         <p className="text-sm font-medium uppercase tracking-widest text-violet-400">Careers</p>
         <h1 className="mt-2 text-3xl font-bold md:text-4xl">Professional Openings</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          Join Plus Alpha Intern to build enterprise solutions and mentor the next generation of talent.
+          Join Codenza to build enterprise solutions and mentor the next generation of talent.
         </p>
       </div>
       <div className="grid gap-4 md:grid-cols-2">

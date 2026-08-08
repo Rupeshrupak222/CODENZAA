@@ -3,14 +3,14 @@
 :root {
   --background: #ffffff;
   --foreground: #0f172a;
-  --muted: #fffcf8;
+  --muted: #f8fafc;
   --muted-foreground: #334155;
   --card: #ffffff;
-  --border: rgba(255, 140, 0, 0.28);
-  --primary: #ff9900;
+  --border: rgba(37, 99, 235, 0.22);
+  --primary: #2563eb;
   --primary-foreground: #ffffff;
-  --accent: #ff7700;
-  --glow: rgba(255, 153, 0, 0.25);
+  --accent: #00c6ff;
+  --glow: rgba(0, 198, 255, 0.25);
   --secondary-text: #1e293b;
 }
 
@@ -44,20 +44,14 @@ body {
   overflow-x: hidden;
 }
 
-/* Permanent White & Saffron Grid Background */
+/* Codenza Simple Solid White Background */
 .pai-page-bg {
-  background-color: #ffffff;
-  background-image:
-    radial-gradient(ellipse at 85% 15%, rgba(255, 153, 0, 0.14) 0%, transparent 50%),
-    radial-gradient(ellipse at 15% 85%, rgba(255, 119, 0, 0.08) 0%, transparent 45%),
-    linear-gradient(rgba(255, 153, 0, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 153, 0, 0.07) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  background: #ffffff !important;
 }
 
 ::selection {
-  background: rgba(255, 153, 0, 0.35);
-  color: #000;
+  background: rgba(0, 198, 255, 0.30);
+  color: #0f172a;
 }
 
 /* High Contrast Dark Typography */
@@ -75,19 +69,19 @@ body {
 
 .pai-surface {
   background: #ffffff;
-  border: 1px solid rgba(255, 140, 0, 0.28);
-  box-shadow: 0 10px 30px -10px rgba(255, 140, 0, 0.10);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  box-shadow: 0 10px 30px -10px rgba(37, 99, 235, 0.08);
   border-radius: 1.25rem;
 }
 
 .pai-gradient-border {
   background: linear-gradient(#ffffff, #ffffff) padding-box,
-    linear-gradient(135deg, #ff9900, #ff7700, #e65c00) border-box;
+    linear-gradient(135deg, #00c6ff, #2563eb, #7c3aed) border-box;
   border: 1px solid transparent;
 }
 
 .pai-brand-text {
-  background: linear-gradient(120deg, #e65c00 0%, #ff7700 50%, #ff9900 100%);
+  background: linear-gradient(120deg, #00c6ff 0%, #2563eb 50%, #7c3aed 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -105,11 +99,7 @@ body {
 }
 
 .pai-grid-bg {
-  background-image:
-    linear-gradient(rgba(255, 153, 0, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 153, 0, 0.08) 1px, transparent 1px);
-  background-size: 36px 36px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 70%);
+  display: none !important;
 }
 
 /* Fixed Solid White Navbar Background */
@@ -118,8 +108,8 @@ body {
   overflow: visible;
   background: #ffffff !important;
   border: 0;
-  border-bottom: 1px solid rgba(255, 140, 0, 0.25) !important;
-  box-shadow: 0 4px 20px rgba(255, 140, 0, 0.08);
+  border-bottom: 1px solid rgba(37, 99, 235, 0.20) !important;
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.06);
   color: #0f172a;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -141,18 +131,18 @@ body {
 
 .pai-nav-dropdown {
   background: #ffffff;
-  border: 1px solid rgba(255, 140, 0, 0.25);
-  box-shadow: 0 12px 36px rgba(255, 140, 0, 0.15);
+  border: 1px solid rgba(37, 99, 235, 0.20);
+  box-shadow: 0 12px 36px rgba(37, 99, 235, 0.12);
   color: #0f172a;
   padding: 0.35rem;
   pointer-events: auto;
 }
 
 .pai-nav-link-active {
-  color: #e65c00;
-  background: rgba(255, 140, 0, 0.12);
-  border: 1px solid rgba(255, 140, 0, 0.30);
-  box-shadow: 0 4px 12px rgba(255, 140, 0, 0.12);
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.10);
+  border: 1px solid rgba(37, 99, 235, 0.28);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.10);
 }
 
 .pai-nav-link-active::after {
@@ -164,34 +154,34 @@ body {
   height: 2px;
   transform: translateX(-50%);
   border-radius: 999px;
-  background: linear-gradient(90deg, #ff9900, #e65c00);
+  background: linear-gradient(90deg, #00c6ff, #2563eb);
 }
 
 .pai-stat-pill {
-  background: rgba(255, 140, 0, 0.08);
-  border: 1px solid rgba(255, 140, 0, 0.22);
+  background: rgba(37, 99, 235, 0.06);
+  border: 1px solid rgba(37, 99, 235, 0.20);
 }
 
 .pai-hero-glow {
-  background: radial-gradient(circle at 50% 0%, rgba(255, 153, 0, 0.18) 0%, rgba(255, 119, 0, 0.08) 45%, transparent 70%);
+  background: transparent !important;
 }
 
 .pai-glass-card {
   background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(255, 140, 0, 0.28);
-  box-shadow: 0 10px 30px rgba(255, 140, 0, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.06);
 }
 
-/* Saffron Button Class */
-.btn-saffron {
-  background: linear-gradient(135deg, #ff9900 0%, #ff7700 50%, #e65c00 100%);
+/* Codenza Primary Button Class */
+.btn-saffron, .btn-codenza {
+  background: linear-gradient(135deg, #00c6ff 0%, #2563eb 50%, #7c3aed 100%);
   color: #ffffff;
   font-weight: 700;
-  box-shadow: 0 4px 14px rgba(255, 119, 0, 0.35);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
   transition: all 0.25s ease;
 }
 
-.btn-saffron:hover {
+.btn-saffron:hover, .btn-codenza:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(255, 119, 0, 0.45);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45);
 }

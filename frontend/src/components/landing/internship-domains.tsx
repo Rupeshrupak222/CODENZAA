@@ -11,17 +11,22 @@ export function InternshipDomains({ limit }: { limit?: number }) {
   const domains = limit ? INTERNSHIP_DOMAINS.slice(0, limit) : INTERNSHIP_DOMAINS;
 
   return (
-    <section id="domains" className="px-4 py-20">
+    <section id="domains" className="px-4 py-20 bg-[#ffffff] pai-page-bg">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 flex flex-col items-center justify-between gap-4 md:flex-row md:text-left">
           <div>
-            <h2 className="text-3xl font-bold md:text-4xl">Choose Your Domain</h2>
-            <p className="mt-2 text-muted-foreground">
+            <span className="text-xs font-black uppercase tracking-widest text-[#2563eb]">
+              SkillBridge Catalog
+            </span>
+            <h2 className="text-3xl font-black text-slate-900 md:text-4xl mt-1">Choose Your Domain</h2>
+            <p className="mt-2 text-sm text-slate-700 font-bold">
               {INTERNSHIP_DOMAINS.length} cutting-edge tracks — live projects & verified certificates
             </p>
           </div>
           <Link href="/domains">
-            <Button variant="outline">View All Domains</Button>
+            <Button variant="outline" className="border-[#2563eb]/40 text-[#2563eb] hover:bg-[#2563eb] hover:text-white font-bold text-xs">
+              View All Domains
+            </Button>
           </Link>
         </div>
 
@@ -34,27 +39,29 @@ export function InternshipDomains({ limit }: { limit?: number }) {
               viewport={{ once: true }}
               transition={{ delay: (i % 8) * 0.04 }}
             >
-              <Card className="group h-full hover:border-[#ffa800]/40">
-                <CardContent className="flex h-full flex-col pt-5">
+              <Card className="group h-full rounded-2xl border border-[#2563eb]/25 bg-white hover:border-[#2563eb] shadow-md transition-all">
+                <CardContent className="flex h-full flex-col pt-5 pb-5">
                   {domain.badge && (
-                    <span className="mb-2 w-fit rounded-full bg-[#ffa800]/15 px-2 py-0.5 text-[10px] font-semibold text-[#d97706] dark:text-[#ffa800]">
+                    <span className="mb-2 w-fit rounded-full bg-[#2563eb]/15 border border-[#2563eb]/25 px-2.5 py-0.5 text-[10px] font-black text-[#2563eb]">
                       {domain.badge}
                     </span>
                   )}
-                  <h3 className="font-semibold leading-snug text-foreground">{domain.title}</h3>
-                  <p className="mt-2 text-xs leading-relaxed pai-muted">{domain.description}</p>
-                  <p className="mt-2 text-[10px] font-medium uppercase tracking-wide text-[#ffa800]">
+                  <h3 className="font-black leading-snug text-slate-900 text-base">{domain.title}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-700 font-bold">{domain.description}</p>
+                  <p className="mt-2 text-[10px] font-black uppercase tracking-wide text-[#2563eb]">
                     {domain.duration} · {domain.mode}
                   </p>
-                  <ul className="mt-3 flex-1 space-y-1 text-xs pai-muted">
+                  <ul className="mt-3 flex-1 space-y-1 text-xs text-slate-700 font-semibold">
                     {domain.highlights.map((h) => (
-                      <li key={h}>• {h}</li>
+                      <li key={h} className="flex items-center gap-1.5">
+                        <span className="text-[#2563eb] font-black">•</span>
+                        <span>{h}</span>
+                      </li>
                     ))}
                   </ul>
                   <Link href={`/signup?domain=${domain.id}`} className="mt-4">
-                    <Button size="sm" className="w-full">
-                      Enroll Now
-                      <ArrowRight className="h-3.5 w-3.5" />
+                    <Button variant="accent" size="sm" className="w-full font-black text-xs h-9 shadow-sm">
+                      Apply Now <ArrowRight className="h-3.5 w-3.5 ml-1" />
                     </Button>
                   </Link>
                 </CardContent>

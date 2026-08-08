@@ -18,12 +18,12 @@ export default function AdminSettingsPage() {
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
     internshipTotalFee: 999,
-    supportEmail: "plusalphaintern@gmail.com",
+    supportEmail: "rupeshrupak609@gmail.com",
     supportPhone: "",
     address: "Jaipur, Rajasthan, India",
     razorpayEnabled: true,
     upiId: "",
-    upiPayeeName: "Plus Alpha Intern",
+    upiPayeeName: "Codenza",
     paymentInstructions:
       "Pay via UPI using the ID below, then submit your transaction ID for verification.",
   });
@@ -40,7 +40,7 @@ export default function AdminSettingsPage() {
           address: s.address,
           razorpayEnabled: s.razorpayEnabled,
           upiId: s.upiId || "",
-          upiPayeeName: s.upiPayeeName || "Plus Alpha Intern",
+          upiPayeeName: s.upiPayeeName || "Codenza",
           paymentInstructions: s.paymentInstructions || "",
         });
       }
@@ -78,7 +78,7 @@ export default function AdminSettingsPage() {
         <ArrowLeft className="h-4 w-4" /> Admin
       </Link>
       <h1 className="mb-2 text-2xl font-bold">
-        Fee Settings — <span className="pai-brand-text">Plus Alpha Intern</span>
+        Fee Settings — <span className="pai-brand-text">Codenza</span>
       </h1>
       <p className="mb-8 text-muted-foreground">
         Students pay <strong>only when submitting their final task</strong>. Registration is always free.

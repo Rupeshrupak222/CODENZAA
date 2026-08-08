@@ -61,11 +61,11 @@ function LoginFormInner() {
   };
 
   return (
-    <Card className="rounded-3xl border border-[#ff9900]/30 bg-[#ffffff] shadow-2xl p-2 text-slate-900">
+    <Card className="rounded-3xl border border-[#2563eb]/25 bg-[#ffffff] shadow-2xl p-2 text-slate-900">
       <CardHeader className="text-center pb-2">
         <CardTitle className="text-2xl font-black text-slate-900">Welcome back</CardTitle>
         <CardDescription className="text-xs text-slate-600 font-bold">
-          Sign in to your Plus Alpha Intern student account
+          Sign in to your Codenza student account
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -76,7 +76,7 @@ function LoginFormInner() {
               id="email"
               type="email"
               placeholder="you@email.com"
-              className="rounded-xl border border-slate-300 bg-slate-50 text-slate-900 font-semibold text-sm focus:border-[#ff9900] h-10"
+              className="rounded-xl border border-slate-300 bg-slate-50 text-slate-900 font-semibold text-sm focus:border-[#2563eb] h-10"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               required
@@ -89,7 +89,7 @@ function LoginFormInner() {
                 id="password"
                 type={showPassword ? "text" : "password"}
                 placeholder="••••••••"
-                className="rounded-xl border border-slate-300 bg-slate-50 text-slate-900 font-semibold text-sm focus:border-[#ff9900] h-10 pr-10"
+                className="rounded-xl border border-slate-300 bg-slate-50 text-slate-900 font-semibold text-sm focus:border-[#2563eb] h-10 pr-10"
                 value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
                 required
@@ -110,13 +110,13 @@ function LoginFormInner() {
                 type="checkbox"
                 checked={remember}
                 onChange={(e) => setRemember(e.target.checked)}
-                className="rounded border-slate-300 text-[#ff7700] focus:ring-[#ff9900]"
+                className="rounded border-slate-300 text-[#2563eb] focus:ring-[#2563eb]"
               />
               Remember me
             </label>
             <Link
               href="/forgot-password"
-              className="text-[#ff7700] hover:underline font-extrabold"
+              className="text-[#2563eb] hover:underline font-extrabold"
             >
               Forgot password?
             </Link>
@@ -128,7 +128,7 @@ function LoginFormInner() {
 
           <p className="text-center text-xs text-slate-600 pt-2 font-bold">
             Don&apos;t have an account?{" "}
-            <Link href="/signup" className="text-[#ff7700] hover:underline font-extrabold">
+            <Link href="/signup" className="text-[#2563eb] hover:underline font-extrabold">
               Create account
             </Link>
           </p>
@@ -140,7 +140,7 @@ function LoginFormInner() {
 
 export function LoginForm() {
   return (
-    <Suspense fallback={<div className="h-64 rounded-3xl border border-[#ff9900]/20 bg-white" />}>
+    <Suspense fallback={<div className="h-64 rounded-3xl border border-[#2563eb]/20 bg-white" />}>
       <LoginFormInner />
     </Suspense>
   );

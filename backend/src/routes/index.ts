@@ -26,7 +26,7 @@ router.use("/community", communityRoutes);
 router.use("/blogs", blogRoutes);
 
 router.get("/health", (_req: Request, res: Response) => {
-  res.json({ success: true, message: "Plus Alpha Intern API is running" });
+  res.json({ success: true, message: "Codenza API is running" });
 });
 
 export default router;

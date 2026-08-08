@@ -1,18 +1,17 @@
 import { INTERNSHIP_DOMAINS } from "./internship-domains";
 
 export const SITE_CONFIG = {
-  name: "Plus Alpha Intern",
-  shortName: "Plus Alpha",
-  logoSrc: "/logo.png",
-  tagline:
-    "Bridging Skills with Career Opportunities & Placement Support.",
+  name: "Codenza",
+  shortName: "Codenza",
+  logoSrc: "/codenza.jpeg",
+  tagline: "AI • Software • Solutions",
   heroSubtitle:
-    "Education division offering IT skills, tech training, corporate learning, internships, and online degree programs from UGC-approved and NAAC A+ accredited universities.",
-  poweredBy: "Plus Alpha Intern",
-  msmeNote: "Skill development initiative — Jaipur, Rajasthan",
+    "Codenza empowers students and professionals to build production-ready portfolios, master AI & software engineering, and launch high-impact tech careers.",
+  poweredBy: "Codenza",
+  msmeNote: "AI & Software Solutions — Jaipur, Rajasthan",
   udyamNumber: "",
   disclaimer:
-    "Plus Alpha Intern is an education and skill-development platform offering online courses, placement assistance, and verifiable certificates for your academic and corporate records.",
+    "Codenza is an AI & Software Solutions platform offering online technical courses, internships, placement assistance, and verifiable certificates for your academic and corporate records.",
   email: "rupeshrupak609@gmail.com",
   supportEmail: "rupeshrupak609@gmail.com",
   phone: "+91 8292244709",
@@ -313,17 +312,78 @@ export const TRUSTED_COMPANIES = [
 export const ABOUT_SECTIONS = [
   {
     title: "Empowering Next-Gen Tech Talent",
-    body: "Plus Alpha Intern is a premier career operating system and skill platform designed to equip students, freshers, and professionals with hands-on technical skills, portfolio projects, and corporate placement connections.",
+    body: "Codenza is a premier AI, software solutions, and career operating system platform designed to equip students, freshers, and professionals with hands-on technical skills, portfolio projects, and corporate placement connections.",
   },
   {
-    title: "Industry Aligned & UGC Accreditation Support",
-    body: "We offer practical online courses in Web Development, Data Science, AI/ML, and Marketing alongside UGC-approved online degree programs (MBA, MCA, BCA) from top NAAC A+ accredited universities.",
+    title: "Industry Aligned & Modern Tech Stack",
+    body: "We offer practical online courses and internships in Web Development, Data Science, AI/ML, and Software Engineering with verified industry credentials.",
   },
   {
     title: "Transparent & Student-Centric Model",
     body: "Our 'Pay only on final task submit' policy ensures every learner gets complete access to learning materials, mentor reviews, and offer letters before making any payment.",
   },
 ];
+
+export const FOUNDERS = [
+  {
+    name: "Pawan",
+    role: "Founder & CEO",
+    title: "Chief Executive Officer & Visionary Lead",
+    image: "/founders/pawan.png",
+    bio: "Pawan founded Codenza with a clear vision: to revolutionize practical technical education and software solutions in India by creating an ecosystem where every student gets hands-on experience, verifiable credentials, and direct career placement opportunities.",
+    quote: "Our mission is to ensure no student is left behind due to lack of practical industry exposure. We build real skills for real tech careers.",
+    highlights: [
+      "Pioneered the 'Pay on Final Task Submit' transparent learning model",
+      "Expands university partnerships & placement networks across 500+ tech employers",
+      "Leads strategic growth, student success initiatives, and institutional collaborations",
+    ],
+    socials: {
+      linkedin: "https://www.linkedin.com/",
+      email: "pawan@codenza.com",
+    },
+  },
+  {
+    name: "Rupesh Kumar Rupak",
+    role: "Co-Founder & CTO",
+    title: "Chief Technology Officer & Product Lead",
+    image: "/founders/rupesh.png",
+    bio: "Rupesh Kumar Rupak drives technology architecture, AI skill roadmaps, and digital platform development at Codenza. He focuses on building seamless dashboard experiences, automated verification tools, and cutting-edge learning workflows for thousands of enrolled interns.",
+    quote: "Technology should eliminate friction in learning. We craft intelligent, intuitive platforms that give students immediate feedback and industry-grade tools.",
+    highlights: [
+      "Architected the automated student dashboard, task submission, and verification engine",
+      "Integrated AI Resume Analyzer, Skill Gap Evaluator & Mock Interview modules",
+      "Spearheads tech innovation, platform scalability, and digital security",
+    ],
+    socials: {
+      linkedin: "https://www.linkedin.com/",
+      email: "rupeshrupak609@gmail.com",
+    },
+  },
+];
+
+export const COMPANY_VALUES = [
+  {
+    title: "Student-First Transparency",
+    desc: "Zero upfront barriers. Complete access to dashboard and tasks. Pay only when submitting final verified tasks.",
+    icon: "ShieldCheck",
+  },
+  {
+    title: "Industry-Driven Excellence",
+    desc: "Hands-on projects with GitHub deployments and live demos that recruiters actively look for during hiring.",
+    icon: "Zap",
+  },
+  {
+    title: "Comprehensive Career Support",
+    desc: "100% placement assistance, AI resume optimization, mock interviews, and direct corporate hiring referrals.",
+    icon: "Briefcase",
+  },
+  {
+    title: "UGC & Academic Trust",
+    desc: "Guiding students towards UGC-approved online degrees from NAAC A+ accredited top-tier universities.",
+    icon: "GraduationCap",
+  },
+];
+
 
 export const ABOUT_FEATURES = [
   "Hands-on project building with real GitHub deployments",

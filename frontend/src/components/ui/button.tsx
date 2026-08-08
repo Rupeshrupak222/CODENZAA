@@ -4,19 +4,19 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-bold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9900]/50 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-bold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb]/50 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         default:
-          "rounded-xl bg-gradient-to-r from-[#ff9900] via-[#ff7700] to-[#e65c00] text-white shadow-[0_4px_24px_rgba(255,119,0,0.35)] hover:shadow-[0_8px_32px_rgba(255,119,0,0.5)] hover:brightness-110 active:scale-[0.98]",
+          "rounded-xl bg-gradient-to-r from-[#00c6ff] via-[#2563eb] to-[#7c3aed] text-white shadow-[0_4px_24px_rgba(37,99,235,0.35)] hover:shadow-[0_8px_32px_rgba(37,99,235,0.5)] hover:brightness-110 active:scale-[0.98]",
         outline:
-          "rounded-xl border border-[#ff9900]/40 bg-[#ff9900]/5 text-foreground hover:border-[#ff9900]/70 hover:bg-[#ff9900]/10 hover:text-[#ff7700]",
-        ghost: "rounded-xl hover:bg-[#ff9900]/10 hover:text-[#ff7700]",
+          "rounded-xl border border-[#2563eb]/35 bg-[#2563eb]/5 text-foreground hover:border-[#2563eb]/60 hover:bg-[#2563eb]/10 hover:text-[#2563eb]",
+        ghost: "rounded-xl hover:bg-[#2563eb]/10 hover:text-[#2563eb]",
         glass:
-          "rounded-xl border border-slate-200 dark:border-white/12 bg-white/80 dark:bg-white/5 text-foreground backdrop-blur-xl hover:border-[#ff9900]/40 hover:bg-[#ff9900]/10",
+          "rounded-xl border border-slate-200 dark:border-white/12 bg-white/80 dark:bg-white/5 text-foreground backdrop-blur-xl hover:border-[#2563eb]/40 hover:bg-[#2563eb]/10",
         accent:
-          "rounded-xl bg-gradient-to-r from-[#ff9900] to-[#e65c00] text-white shadow-[0_4px_20px_rgba(255,119,0,0.4)] hover:brightness-110 active:scale-[0.98]",
+          "rounded-xl bg-gradient-to-r from-[#00c6ff] to-[#2563eb] text-white shadow-[0_4px_20px_rgba(37,99,235,0.4)] hover:brightness-110 active:scale-[0.98]",
       },
       size: {
         default: "h-11 px-6",

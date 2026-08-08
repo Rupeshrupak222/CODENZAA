@@ -21,22 +21,22 @@ const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim();
 export const metadata: Metadata = {
   ...(appUrl ? { metadataBase: new URL(appUrl) } : {}),
   title: {
-    default: "Plus Alpha Intern — Internships & Verified Certificates",
-    template: "%s | Plus Alpha Intern",
+    default: "Codenza — AI • Software • Solutions",
+    template: "%s | Codenza",
   },
   description:
-    "Free registration. Pay only when you submit your internship task. Project-based learning with verified certificates.",
-  keywords: ["internships", "students", "courses", "certification", "plus alpha intern"],
+    "AI & Software Solutions platform. Project-based tech learning, internships, and verified certificates.",
+  keywords: ["codenza", "ai", "software", "solutions", "internships", "students", "courses", "certification"],
   openGraph: {
-    title: "Plus Alpha Intern",
-    description: "Launch your career with structured online internships",
+    title: "Codenza — AI • Software • Solutions",
+    description: "Build your career with AI, software solutions, and structured online internships",
     type: "website",
-    images: [{ url: "/logo.png", width: 512, height: 512, alt: "Plus Alpha Intern" }],
+    images: [{ url: "/codenza.jpeg", width: 512, height: 512, alt: "Codenza" }],
   },
   icons: {
-    icon: [{ url: "/logo.png", type: "image/png" }],
-    apple: [{ url: "/logo.png", type: "image/png" }],
-    shortcut: "/logo.png",
+    icon: [{ url: "/codenza.jpeg", type: "image/jpeg" }],
+    apple: [{ url: "/codenza.jpeg", type: "image/jpeg" }],
+    shortcut: "/codenza.jpeg",
   },
 };
 

@@ -75,7 +75,7 @@ export function Hero() {
   return (
     <section className="relative px-4 pb-16 pt-32 md:pt-36 bg-[#ffffff] pai-page-bg text-slate-800 overflow-hidden min-h-[90vh] flex items-center">
       {/* Background Animated Gradient Glow */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-gradient-to-tr from-[#ff9900]/20 via-[#ff7700]/10 to-transparent blur-3xl rounded-full opacity-60" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-gradient-to-tr from-[#00c6ff]/15 via-[#2563eb]/10 to-transparent blur-3xl rounded-full opacity-60" />
 
       <div className="relative mx-auto max-w-7xl w-full">
         {/* Top Placement & Trust Badge */}
@@ -83,12 +83,12 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-3 rounded-full border border-[#ff9900]/40 bg-[#ff9900]/10 px-4 py-2 text-xs md:text-sm font-bold text-[#ff7700] backdrop-blur-md shadow-sm"
+            className="inline-flex items-center gap-3 rounded-full border border-[#2563eb]/30 bg-[#2563eb]/10 px-4 py-2 text-xs md:text-sm font-bold text-[#2563eb] backdrop-blur-md shadow-sm"
           >
-            <Award className="h-4 w-4 text-[#ff9900]" />
+            <Award className="h-4 w-4 text-[#2563eb]" />
             <span>100% Guaranteed Placement Assistance</span>
             <span className="hidden sm:inline text-slate-400">|</span>
-            <span className="hidden sm:inline text-slate-700">UGC & NAAC A+ Approved Degrees</span>
+            <span className="hidden sm:inline text-slate-700">AI & Software Solutions</span>
           </motion.div>
         </div>
 
@@ -98,10 +98,10 @@ export function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#ff9900]/30 bg-[#ff9900]/10 px-3.5 py-1 text-xs font-bold text-[#ff7700] mb-4 shadow-sm"
+              className="inline-flex items-center gap-2 rounded-full border border-[#2563eb]/30 bg-[#2563eb]/10 px-3.5 py-1 text-xs font-bold text-[#2563eb] mb-4 shadow-sm"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#ff9900]" />
-              <span>Plus Alpha Intern — Skill & Career Operating System</span>
+              <Sparkles className="h-3.5 w-3.5 text-[#00c6ff]" />
+              <span>Codenza — AI • Software • Solutions</span>
             </motion.div>
 
             <motion.h1
@@ -110,9 +110,9 @@ export function Hero() {
               transition={{ delay: 0.05 }}
               className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[1.15] tracking-tight text-slate-900"
             >
-              Bridging Skills with <br />
-              <span className="bg-gradient-to-r from-[#ff9900] via-[#ff7700] to-[#e65c00] bg-clip-text text-transparent">
-                Career Opportunities
+              Architecting Skills. <br />
+              <span className="bg-gradient-to-r from-[#00c6ff] via-[#2563eb] to-[#7c3aed] bg-clip-text text-transparent">
+                Next-Gen Tech Careers
               </span>
             </motion.h1>
 
@@ -124,7 +124,7 @@ export function Hero() {
               className="mt-4 flex items-center justify-center lg:justify-start gap-2 text-xl sm:text-2xl md:text-3xl font-black text-slate-800"
             >
               <span>Learn</span>
-              <span className="text-[#ff7700] underline decoration-[#ff9900] min-w-[200px] text-left">
+              <span className="text-[#2563eb] underline decoration-[#00c6ff] min-w-[200px] text-left">
                 {text}
                 <span className="animate-pulse">|</span>
               </span>
@@ -148,7 +148,7 @@ export function Hero() {
             >
               {HERO_HIGHLIGHTS.map((h) => (
                 <li key={h} className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#ff7700] shrink-0" />
+                  <CheckCircle2 className="h-4 w-4 text-[#2563eb] shrink-0" />
                   <span>{h}</span>
                 </li>
               ))}
@@ -164,9 +164,9 @@ export function Hero() {
               {HERO_STATS.map((s) => (
                 <div
                   key={s.label}
-                  className="rounded-xl border border-[#ff9900]/30 bg-[#ffffff] p-3 text-center shadow-md hover:border-[#ff9900] transition"
+                  className="rounded-xl border border-[#2563eb]/25 bg-[#ffffff] p-3 text-center shadow-md hover:border-[#2563eb] transition"
                 >
-                  <p className="text-xl sm:text-2xl font-black text-[#ff7700]">{s.value}</p>
+                  <p className="text-xl sm:text-2xl font-black text-[#2563eb]">{s.value}</p>
                   <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 font-bold">{s.label}</p>
                 </div>
               ))}
@@ -179,17 +179,17 @@ export function Hero() {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.15 }}
-              className="rounded-3xl border border-[#ff9900]/30 bg-[#ffffff] p-5 sm:p-6 shadow-2xl relative text-slate-800"
+              className="rounded-3xl border border-[#2563eb]/25 bg-[#ffffff] p-5 sm:p-6 shadow-2xl relative text-slate-800"
             >
               {/* Form Gradient Accent Bar */}
-              <div className="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-[#ff9900] via-[#ff7700] to-[#e65c00] rounded-t-3xl" />
+              <div className="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-[#00c6ff] via-[#2563eb] to-[#7c3aed] rounded-t-3xl" />
 
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="text-lg font-black text-slate-900">Book Free Consultation</h3>
                   <p className="text-xs text-slate-500 font-semibold">Get guidance from career experts</p>
                 </div>
-                <div className="p-2 rounded-xl bg-[#ff9900]/10 border border-[#ff9900]/20 text-[#ff7700]">
+                <div className="p-2 rounded-xl bg-[#2563eb]/10 border border-[#2563eb]/20 text-[#2563eb]">
                   <Send className="h-5 w-5" />
                 </div>
               </div>
@@ -201,8 +201,8 @@ export function Hero() {
                   onClick={() => setFormTab("courses")}
                   className={`flex-1 py-1.5 rounded-lg text-xs font-black transition flex items-center justify-center gap-1.5 ${
                     formTab === "courses"
-                      ? "bg-[#ff9900] text-white shadow-md"
-                      : "text-slate-600 hover:text-[#ff7700]"
+                      ? "bg-[#2563eb] text-white shadow-md"
+                      : "text-slate-600 hover:text-[#2563eb]"
                   }`}
                 >
                   <BookOpen className="h-3.5 w-3.5" />
@@ -213,8 +213,8 @@ export function Hero() {
                   onClick={() => setFormTab("degrees")}
                   className={`flex-1 py-1.5 rounded-lg text-xs font-black transition flex items-center justify-center gap-1.5 ${
                     formTab === "degrees"
-                      ? "bg-[#ff9900] text-white shadow-md"
-                      : "text-slate-600 hover:text-[#ff7700]"
+                      ? "bg-[#2563eb] text-white shadow-md"
+                      : "text-slate-600 hover:text-[#2563eb]"
                   }`}
                 >
                   <GraduationCap className="h-3.5 w-3.5" />
@@ -225,7 +225,7 @@ export function Hero() {
               <form onSubmit={handleSubmitInquiry} className="space-y-3">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Full Name <span className="text-[#e65c00]">*</span>
+                    Full Name <span className="text-[#2563eb]">*</span>
                   </label>
                   <input
                     type="text"
@@ -233,13 +233,13 @@ export function Hero() {
                     placeholder="e.g. Rahul Kumar"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#ff9900] focus:outline-none transition"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#2563eb] focus:outline-none transition"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Email Address <span className="text-[#e65c00]">*</span>
+                    Email Address <span className="text-[#2563eb]">*</span>
                   </label>
                   <input
                     type="email"
@@ -247,13 +247,13 @@ export function Hero() {
                     placeholder="e.g. rupeshrupak609@gmail.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#ff9900] focus:outline-none transition"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#2563eb] focus:outline-none transition"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Phone Number <span className="text-[#e65c00]">*</span>
+                    Phone Number <span className="text-[#2563eb]">*</span>
                   </label>
                   <input
                     type="tel"
@@ -261,7 +261,7 @@ export function Hero() {
                     placeholder="8292244709"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#ff9900] focus:outline-none transition"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#2563eb] focus:outline-none transition"
                   />
                 </div>
 
@@ -272,7 +272,7 @@ export function Hero() {
                   <select
                     value={formData.selectedOption}
                     onChange={(e) => setFormData({ ...formData, selectedOption: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-[#ff9900] focus:outline-none transition"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-[#2563eb] focus:outline-none transition"
                   >
                     <option value="">Select an option</option>
                     {formTab === "courses"

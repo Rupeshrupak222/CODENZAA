@@ -1,7 +1,7 @@
 {
   "name": "plus-alpha-intern-backend",
   "version": "1.0.0",
-  "description": "Plus Alpha Intern API — internship, learning & certification platform",
+  "description": "Codenza API — AI, software solutions, learning & certification platform",
   "main": "dist/index.js",
   "scripts": {
     "dev": "nodemon --exec tsx src/index.ts",

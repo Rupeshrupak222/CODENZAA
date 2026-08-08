@@ -30,7 +30,7 @@ export default function CertificatesPage() {
 
   const shareLinkedIn = (cert: Certificate) => {
     const url = `${window.location.origin}/certificates/verify/${cert.verificationId}`;
-    const text = `I earned "${cert.title}" on Plus Alpha Intern! Verify: ${url}`;
+    const text = `I earned "${cert.title}" on Codenza! Verify: ${url}`;
     window.open(
       `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}&summary=${encodeURIComponent(text)}`,
       "_blank"
@@ -38,7 +38,7 @@ export default function CertificatesPage() {
   };
 
   const downloadCert = (cert: Certificate) => {
-    const content = `Plus Alpha Intern Certificate\n\nTitle: ${cert.title}\nVerification ID: ${cert.verificationId}\nIssued: ${new Date(cert.issuedAt).toLocaleDateString()}\nVerify: ${window.location.origin}/certificates/verify/${cert.verificationId}`;
+    const content = `Codenza Certificate\n\nTitle: ${cert.title}\nVerification ID: ${cert.verificationId}\nIssued: ${new Date(cert.issuedAt).toLocaleDateString()}\nVerify: ${window.location.origin}/certificates/verify/${cert.verificationId}`;
     const blob = new Blob([content], { type: "text/plain" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);

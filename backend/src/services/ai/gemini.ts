@@ -95,7 +95,7 @@ Format as markdown.`;
 };
 
 export const careerChat = async (message: string, context?: string): Promise<string> => {
-  const prompt = `You are a friendly career assistant for students on Plus Alpha Intern platform.
+  const prompt = `You are a friendly career assistant for students on Codenza platform.
 Help with internships, skills, resumes, and interview prep. Keep answers concise and actionable.
 
 ${context ? `Student context: ${context}\n` : ""}

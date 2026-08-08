@@ -89,7 +89,7 @@ export function usePaymentFlow() {
             key: keyId,
             amount: amount * 100,
             currency: currency || "INR",
-            name: "Plus Alpha Intern",
+            name: "Codenza",
             description:
               phase === "registration" ? "Registration fee" : "Internship fee — task submission",
             order_id: orderId,
