@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useAuthStore } from "@/store/auth-store";
 import api from "@/lib/api";
 
@@ -138,55 +138,69 @@ export default function AdminPage() {
   };
 
   const cards = [
-    { label: "Total Users", value: stats.totalUsers, icon: Users },
-    { label: "Active Internships", value: stats.activeInternships, icon: Briefcase },
-    { label: "Certificates Issued", value: stats.certificatesIssued, icon: BookOpen },
-    { label: "Revenue (₹)", value: stats.revenue, icon: IndianRupee },
-    { label: "Pending Applications", value: stats.pendingApplications, icon: ClipboardList },
+    { label: "Total Users", value: stats.totalUsers, icon: Users, color: "text-[#2563eb]", bg: "bg-blue-50" },
+    { label: "Active Internships", value: stats.activeInternships, icon: Briefcase, color: "text-purple-600", bg: "bg-purple-50" },
+    { label: "Certificates Issued", value: stats.certificatesIssued, icon: BookOpen, color: "text-cyan-600", bg: "bg-cyan-50" },
+    { label: "Revenue (₹)", value: `₹${stats.revenue.toLocaleString()}`, icon: IndianRupee, color: "text-emerald-600", bg: "bg-emerald-50" },
+    { label: "Pending Tasks", value: stats.pendingApplications, icon: ClipboardList, color: "text-amber-600", bg: "bg-amber-50" },
   ];
 
   return (
-    <div className="min-h-screen p-4 md:p-8">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold">Admin Dashboard</h1>
-        <p className="text-sm text-muted-foreground">Use the sidebar for full management panels</p>
+    <div className="p-4 md:p-8 space-y-8 max-w-7xl mx-auto">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-6">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900">Codenza Admin Dashboard</h1>
+          <p className="mt-1 text-sm font-semibold text-slate-500">
+            Real-time platform status, pending task reviews, student approvals, and system telemetry.
+          </p>
+        </div>
       </div>
-      <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {cards.map((c) => (
-          <Card key={c.label}>
-            <CardContent className="flex items-center gap-4 pt-6">
-              <c.icon className="h-8 w-8 text-violet-400" />
+          <Card key={c.label} className="border-[#2563eb]/20 shadow-xs">
+            <CardContent className="flex items-center justify-between p-5">
               <div>
-                <p className="text-sm text-muted-foreground">{c.label}</p>
-                <p className="text-2xl font-bold">{c.value.toLocaleString()}</p>
+                <p className="text-xs font-black uppercase tracking-wider text-slate-500">{c.label}</p>
+                <p className="text-2xl font-black text-slate-900 mt-1">{c.value}</p>
+              </div>
+              <div className={`h-11 w-11 rounded-xl ${c.bg} flex items-center justify-center`}>
+                <c.icon className={`h-5 w-5 ${c.color}`} />
               </div>
             </CardContent>
           </Card>
         ))}
       </div>
-      <Card className="mb-8">
-        <CardHeader>
-          <CardTitle>Student Approvals</CardTitle>
+
+      <Card className="border-[#2563eb]/20 shadow-xs">
+        <CardHeader className="bg-slate-50/60 border-b border-slate-100 pb-4">
+          <CardTitle className="text-lg font-black text-slate-900">Student Account Approvals</CardTitle>
+          <CardDescription className="text-xs font-bold text-slate-500">
+            Review newly registered students requiring admin approval before task submissions
+          </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-6">
           {students.length === 0 ? (
-            <p className="pai-subtext text-sm">No students yet.</p>
+            <p className="text-center py-6 text-xs font-bold text-slate-500">No pending student approvals.</p>
           ) : (
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {students.map((s) => (
-                <li key={s._id} className="flex items-center justify-between rounded-lg border border-white/10 p-3">
+                <li key={s._id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
                   <div>
-                    <p className="font-medium">{s.name}</p>
-                    <p className="text-xs pai-muted">{s.email}</p>
+                    <p className="font-extrabold text-slate-900 text-sm sm:text-base">{s.name}</p>
+                    <p className="text-xs font-semibold text-slate-500">{s.email}</p>
                   </div>
                   {s.approvedByAdmin ? (
-                    <span className="text-xs text-emerald-500 font-medium">Approved ✓</span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-black text-emerald-700">
+                      Approved ✓
+                    </span>
                   ) : (
-                    <div className="flex gap-2">
+                    <div className="flex items-center gap-2">
                       <Button
                         size="sm"
                         disabled={approving === s._id}
                         onClick={() => approveStudent(s._id)}
+                        className="bg-[#2563eb] hover:bg-blue-700 text-white font-bold text-xs"
                       >
                         {approving === s._id ? "..." : "Approve"}
                       </Button>
@@ -195,6 +209,7 @@ export default function AdminPage() {
                         variant="outline"
                         disabled={rejectingStudent === s._id}
                         onClick={() => rejectStudent(s._id)}
+                        className="border-red-200 text-red-600 hover:bg-red-50 font-bold text-xs"
                       >
                         Reject
                       </Button>
@@ -207,68 +222,77 @@ export default function AdminPage() {
         </CardContent>
       </Card>
 
-      <Card className="mb-8">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <ClipboardList className="h-5 w-5 text-violet-400" />
-            Task submissions (pending review)
+      <Card className="border-[#2563eb]/20 shadow-xs">
+        <CardHeader className="bg-slate-50/60 border-b border-slate-100 pb-4">
+          <CardTitle className="flex items-center gap-2 text-lg font-black text-slate-900">
+            <ClipboardList className="h-5 w-5 text-[#2563eb]" />
+            Task Submissions (Pending Review)
           </CardTitle>
+          <CardDescription className="text-xs font-bold text-slate-500">
+            Grade weekly student project URL submissions
+          </CardDescription>
         </CardHeader>
-        <CardContent>
-          <p className="mb-4 text-sm text-muted-foreground">
-            Students can submit tasks only after you approve them. Approve or reject each
-            submission below.
-          </p>
+        <CardContent className="p-6">
           {tasks.length === 0 ? (
-            <p className="text-sm pai-subtext">No pending task submissions.</p>
+            <p className="text-center py-6 text-xs font-bold text-slate-500">No pending task submissions for review.</p>
           ) : (
-            <ul className="space-y-3">
+            <ul className="space-y-4">
               {tasks.map((t) => (
                 <li
                   key={t._id}
-                  className="rounded-lg border border-white/10 p-4 space-y-2"
+                  className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs space-y-3"
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <p className="font-medium">{t.title}</p>
-                      <p className="text-xs pai-muted">
-                        {t.user?.name} · {t.user?.email}
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="space-y-1">
+                      <p className="font-extrabold text-slate-900 text-base">{t.title}</p>
+                      <p className="text-xs font-semibold text-slate-600">
+                        Student: <strong className="text-slate-900">{t.user?.name}</strong> ({t.user?.email})
                       </p>
-                      <p className="text-xs text-violet-400">{t.weekNumber}</p>
+                      <span className="inline-block rounded-md bg-blue-50 border border-blue-200 px-2 py-0.5 text-[10px] font-black text-[#2563eb]">
+                        {t.weekNumber}
+                      </span>
                     </div>
-                    <Button
-                      size="sm"
-                      disabled={reviewingTask === t._id}
-                      onClick={() => reviewTask(t._id, "approved")}
-                    >
-                      Approve
-                    </Button>
+
+                    <div className="flex items-center gap-2">
+                      <Button
+                        size="sm"
+                        disabled={reviewingTask === t._id}
+                        onClick={() => reviewTask(t._id, "approved")}
+                        className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
+                      >
+                        Approve Task
+                      </Button>
+                    </div>
                   </div>
-                  <Input
-                    placeholder="Rejection reason (required to reject)"
-                    className="mt-2 h-9 text-sm"
-                    value={taskRejectNote[t._id] || ""}
-                    onChange={(e) =>
-                      setTaskRejectNote((prev) => ({ ...prev, [t._id]: e.target.value }))
-                    }
-                  />
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="mt-2"
-                    disabled={reviewingTask === t._id}
-                    onClick={() => reviewTask(t._id, "rejected")}
-                  >
-                    Reject with reason
-                  </Button>
+
                   <a
                     href={t.submissionUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-violet-500 hover:underline break-all"
+                    className="block text-xs font-mono font-bold text-[#2563eb] hover:underline break-all bg-slate-50 p-2.5 rounded-lg border border-slate-200"
                   >
-                    {t.submissionUrl}
+                    Submission URL: {t.submissionUrl}
                   </a>
+
+                  <div className="flex items-center gap-2 pt-1">
+                    <Input
+                      placeholder="Rejection reason (required if rejecting)..."
+                      className="flex-1 h-9 text-xs font-semibold rounded-xl border-slate-300 bg-slate-50 focus:border-[#2563eb]"
+                      value={taskRejectNote[t._id] || ""}
+                      onChange={(e) =>
+                        setTaskRejectNote((prev) => ({ ...prev, [t._id]: e.target.value }))
+                      }
+                    />
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      disabled={reviewingTask === t._id}
+                      onClick={() => reviewTask(t._id, "rejected")}
+                      className="border-red-200 text-red-600 hover:bg-red-50 font-bold text-xs shrink-0"
+                    >
+                      Reject Task
+                    </Button>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -277,27 +301,28 @@ export default function AdminPage() {
       </Card>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>User Growth (30 days)</CardTitle>
+        <Card className="border-[#2563eb]/20 shadow-xs">
+          <CardHeader className="bg-slate-50/60 border-b border-slate-100 pb-4">
+            <CardTitle className="text-base font-black text-slate-900">User Growth (30 days)</CardTitle>
           </CardHeader>
-          <CardContent className="h-64">
+          <CardContent className="p-6 h-64">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={stats.userGrowth}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#333" />
-                <XAxis dataKey="_id" stroke="#888" />
-                <YAxis stroke="#888" />
-                <Tooltip />
-                <Line type="monotone" dataKey="count" stroke="#8b5cf6" strokeWidth={2} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis dataKey="_id" stroke="#64748b" fontSize={11} />
+                <YAxis stroke="#64748b" fontSize={11} />
+                <Tooltip contentStyle={{ borderRadius: '12px', borderColor: '#cbd5e1' }} />
+                <Line type="monotone" dataKey="count" stroke="#2563eb" strokeWidth={2.5} />
               </LineChart>
             </ResponsiveContainer>
           </CardContent>
         </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>Platform Overview</CardTitle>
+
+        <Card className="border-[#2563eb]/20 shadow-xs">
+          <CardHeader className="bg-slate-50/60 border-b border-slate-100 pb-4">
+            <CardTitle className="text-base font-black text-slate-900">Platform Metrics Breakdown</CardTitle>
           </CardHeader>
-          <CardContent className="h-64">
+          <CardContent className="p-6 h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={[
@@ -306,11 +331,11 @@ export default function AdminPage() {
                   { name: "Courses", value: stats.totalCourses },
                 ]}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#333" />
-                <XAxis dataKey="name" stroke="#888" />
-                <YAxis stroke="#888" />
-                <Tooltip />
-                <Bar dataKey="value" fill="#8b5cf6" radius={[8, 8, 0, 0]} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis dataKey="name" stroke="#64748b" fontSize={11} />
+                <YAxis stroke="#64748b" fontSize={11} />
+                <Tooltip contentStyle={{ borderRadius: '12px', borderColor: '#cbd5e1' }} />
+                <Bar dataKey="value" fill="#2563eb" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>

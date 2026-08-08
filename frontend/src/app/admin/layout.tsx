@@ -62,38 +62,38 @@ function MobileAdminNav() {
   const { user, logout } = useAuthStore();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-background/90 backdrop-blur-xl lg:hidden">
+    <header className="sticky top-0 z-40 border-b border-[#2563eb]/15 bg-white/95 backdrop-blur-md lg:hidden shadow-xs">
       <div className="flex items-center justify-between gap-3 px-4 py-3">
         <div>
-          <p className="text-xs uppercase tracking-[0.25em] text-violet-400">Admin Panel</p>
-          <p className="truncate text-sm text-muted-foreground">{user?.email}</p>
+          <p className="text-xs font-black uppercase tracking-widest text-[#2563eb]">Codenza Admin</p>
+          <p className="truncate text-xs font-semibold text-slate-500">{user?.email || "admin@codenza.com"}</p>
         </div>
         <Dialog.Root>
           <Dialog.Trigger asChild>
-            <Button variant="glass" size="icon" aria-label="Open admin menu">
-              <Menu className="h-5 w-5" />
+            <Button variant="outline" size="icon" aria-label="Open admin menu" className="border-slate-300">
+              <Menu className="h-5 w-5 text-slate-700" />
             </Button>
           </Dialog.Trigger>
           <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
-            <Dialog.Content className="fixed right-0 top-0 z-50 flex h-full w-[86vw] max-w-xs flex-col border-l border-white/10 bg-background/95 p-4 shadow-2xl outline-none">
-              <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
+            <Dialog.Overlay className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs" />
+            <Dialog.Content className="fixed right-0 top-0 z-50 flex h-full w-[86vw] max-w-xs flex-col border-l border-[#2563eb]/15 bg-white p-5 shadow-2xl outline-none">
+              <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-4">
                 <div>
-                  <Dialog.Title className="text-lg font-semibold text-foreground">
-                    Admin Menu
+                  <Dialog.Title className="text-lg font-black text-slate-900">
+                    Codenza Navigation
                   </Dialog.Title>
-                  <Dialog.Description className="text-sm text-muted-foreground">
-                    Navigate between admin sections
+                  <Dialog.Description className="text-xs text-slate-500 font-semibold">
+                    Admin control panel
                   </Dialog.Description>
                 </div>
                 <Dialog.Close asChild>
                   <Button variant="ghost" size="icon" aria-label="Close admin menu">
-                    <X className="h-5 w-5" />
+                    <X className="h-5 w-5 text-slate-600" />
                   </Button>
                 </Dialog.Close>
               </div>
 
-              <nav className="flex-1 space-y-1 py-4">
+              <nav className="flex-1 space-y-1 py-4 overflow-y-auto">
                 {adminLinks.map((link) => {
                   const active =
                     pathname === link.href ||
@@ -103,10 +103,10 @@ function MobileAdminNav() {
                       <Link
                         href={link.href}
                         className={cn(
-                          "flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition",
+                          "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold transition",
                           active
-                            ? "bg-violet-500/20 text-violet-200"
-                            : "text-muted-foreground hover:bg-white/5 hover:text-foreground"
+                            ? "bg-[#2563eb]/10 text-[#2563eb] border border-[#2563eb]/25"
+                            : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                         )}
                       >
                         <link.icon className="h-4 w-4 shrink-0" />
@@ -117,10 +117,10 @@ function MobileAdminNav() {
                 })}
               </nav>
 
-              <div className="border-t border-white/10 pt-4">
+              <div className="border-t border-slate-200 pt-4">
                 <Button
                   variant="outline"
-                  className="w-full justify-start"
+                  className="w-full justify-start text-red-600 border-slate-200 hover:bg-red-50 font-bold"
                   onClick={() => {
                     logout();
                   }}

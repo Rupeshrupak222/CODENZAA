@@ -146,30 +146,42 @@ export default function AIToolsPage() {
           >
             <Card
               className={`cursor-pointer text-left transition-all ${
-                active === tool.id ? "border-violet-500/50 ring-1 ring-violet-500/30" : ""
+                active === tool.id
+                  ? "border-[#2563eb] bg-blue-50/50 dark:bg-blue-950/30 shadow-xs"
+                  : "border-slate-200 shadow-xs hover:border-[#2563eb]/30"
               }`}
             >
-              <CardHeader className="pb-2">
-                <tool.icon className="mb-2 h-6 w-6 text-violet-400" />
-                <CardTitle className="text-base">{tool.title}</CardTitle>
-                <CardDescription>{tool.description}</CardDescription>
+              <CardHeader className="p-4 pb-3">
+                <tool.icon className="mb-2 h-6 w-6 text-[#2563eb]" />
+                <CardTitle className="text-base font-black text-slate-900">{tool.title}</CardTitle>
+                <CardDescription className="text-xs font-semibold text-slate-500">{tool.description}</CardDescription>
               </CardHeader>
             </Card>
           </motion.button>
         ))}
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{current.title}</CardTitle>
+      <Card className="border-[#2563eb]/25 shadow-sm">
+        <CardHeader className="bg-slate-50/60 border-b border-slate-100 pb-3">
+          <CardTitle className="text-lg font-black text-slate-900">{current.title}</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="p-6 space-y-4">
           {current.id === "interview" ? (
             <>
-              <Input placeholder="Role (e.g. Frontend Developer)" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} />
-              <Input placeholder="Interview question" value={form.question} onChange={(e) => setForm({ ...form, question: e.target.value })} />
+              <Input
+                placeholder="Role (e.g. Frontend Developer)"
+                value={form.role}
+                onChange={(e) => setForm({ ...form, role: e.target.value })}
+                className="rounded-xl border-slate-300 bg-slate-50 text-xs font-semibold focus:border-[#2563eb]"
+              />
+              <Input
+                placeholder="Interview question"
+                value={form.question}
+                onChange={(e) => setForm({ ...form, question: e.target.value })}
+                className="rounded-xl border-slate-300 bg-slate-50 text-xs font-semibold focus:border-[#2563eb]"
+              />
               <textarea
-                className="flex min-h-[100px] w-full rounded-xl border border-white/10 bg-white/5 p-4 text-sm backdrop-blur-xl"
+                className="flex min-h-[100px] w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-xs font-medium focus:border-[#2563eb] focus:outline-none"
                 placeholder="Your answer..."
                 value={form.answer}
                 onChange={(e) => setForm({ ...form, answer: e.target.value })}
@@ -177,7 +189,7 @@ export default function AIToolsPage() {
             </>
           ) : current.multiline ? (
             <textarea
-              className="flex min-h-[150px] w-full rounded-xl border border-white/10 bg-white/5 p-4 text-sm backdrop-blur-xl"
+              className="flex min-h-[150px] w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-xs font-medium focus:border-[#2563eb] focus:outline-none"
               placeholder={current.placeholder}
               value={form[current.field as keyof typeof form] as string}
               onChange={(e) => setForm({ ...form, [current.field!]: e.target.value })}
@@ -187,16 +199,21 @@ export default function AIToolsPage() {
               placeholder={current.placeholder}
               value={form[current.field as keyof typeof form] as string}
               onChange={(e) => setForm({ ...form, [current.field!]: e.target.value })}
+              className="rounded-xl border-slate-300 bg-slate-50 text-xs font-semibold focus:border-[#2563eb]"
             />
           )}
-          <Button onClick={runAI} disabled={loading}>
-            {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Run Analysis"}
+          <Button
+            onClick={runAI}
+            disabled={loading}
+            className="bg-[#2563eb] hover:bg-blue-700 text-white font-bold h-10 rounded-xl shadow-xs"
+          >
+            {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Run AI Analysis"}
           </Button>
           {result && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="prose prose-invert max-w-none rounded-xl border border-white/10 bg-white/5 p-6 text-sm whitespace-pre-wrap"
+              className="rounded-xl border border-slate-200 bg-slate-50 p-5 text-xs font-medium text-slate-800 whitespace-pre-wrap leading-relaxed shadow-2xs font-mono"
             >
               {result}
             </motion.div>
@@ -204,21 +221,21 @@ export default function AIToolsPage() {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>AI Career Chatbot</CardTitle>
-          <CardDescription>Ask anything about internships, skills, or interviews</CardDescription>
+      <Card className="border-[#2563eb]/25 shadow-sm">
+        <CardHeader className="bg-slate-50/60 border-b border-slate-100 pb-3">
+          <CardTitle className="text-lg font-black text-slate-900">AI Career Assistant</CardTitle>
+          <CardDescription className="text-xs font-bold text-slate-500">Ask questions about internships, domain skills, or interview prep</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="p-6 space-y-4">
           <ChatbotPanel />
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Interview Questions Generator</CardTitle>
+      <Card className="border-[#2563eb]/25 shadow-sm">
+        <CardHeader className="bg-slate-50/60 border-b border-slate-100 pb-3">
+          <CardTitle className="text-lg font-black text-slate-900">Interview Question Generator</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="p-6 space-y-4">
           <InterviewQuestionsPanel />
         </CardContent>
       </Card>
@@ -243,7 +260,7 @@ function ChatbotPanel() {
         setMessages((m) => [...m, { role: "ai", text: data.data.reply }]);
       }
     } catch {
-      toast.error("Chat failed");
+      toast.error("Chat request failed");
     } finally {
       setLoading(false);
     }
@@ -251,25 +268,25 @@ function ChatbotPanel() {
 
   return (
     <>
-      <div className="max-h-64 space-y-2 overflow-y-auto rounded-xl border border-white/10 bg-white/5 p-4">
+      <div className="max-h-64 space-y-3 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-4">
         {messages.length === 0 && (
-          <p className="text-sm text-muted-foreground">Start a conversation...</p>
+          <p className="text-xs font-semibold text-slate-500">Ask anything about web dev, interview questions, or career roadmaps...</p>
         )}
         {messages.map((m, i) => (
-          <p key={i} className={`text-sm ${m.role === "user" ? "text-violet-300" : ""}`}>
-            <strong>{m.role === "user" ? "You" : "AI"}:</strong> {m.text}
-          </p>
+          <div key={i} className={`p-2.5 rounded-xl text-xs ${m.role === "user" ? "bg-blue-50 border border-blue-200 text-[#2563eb] font-bold" : "bg-white border border-slate-200 text-slate-800 font-medium"}`}>
+            <strong>{m.role === "user" ? "You" : "Codenza AI"}:</strong> {m.text}
+          </div>
         ))}
       </div>
       <div className="flex gap-2">
         <Input
-          className="pai-input flex-1"
+          className="flex-1 rounded-xl border-slate-300 bg-slate-50 text-xs font-semibold focus:border-[#2563eb]"
           placeholder="Ask about careers, resumes, internships..."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && send()}
         />
-        <Button onClick={send} disabled={loading}>
+        <Button onClick={send} disabled={loading} className="bg-[#2563eb] hover:bg-blue-700 text-white font-bold h-10 rounded-xl">
           {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Send"}
         </Button>
       </div>
@@ -299,17 +316,17 @@ function InterviewQuestionsPanel() {
     <>
       <div className="flex gap-2">
         <Input
-          className="pai-input flex-1"
-          placeholder="Target role (e.g. Data Analyst)"
+          className="flex-1 rounded-xl border-slate-300 bg-slate-50 text-xs font-semibold focus:border-[#2563eb]"
+          placeholder="Target role (e.g. Full Stack Engineer)"
           value={role}
           onChange={(e) => setRole(e.target.value)}
         />
-        <Button onClick={generate} disabled={loading}>
-          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Generate"}
+        <Button onClick={generate} disabled={loading} className="bg-[#2563eb] hover:bg-blue-700 text-white font-bold h-10 rounded-xl">
+          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Generate Questions"}
         </Button>
       </div>
       {questions && (
-        <pre className="whitespace-pre-wrap rounded-xl border border-white/10 bg-white/5 p-4 text-sm">
+        <pre className="whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs font-mono text-slate-900 leading-relaxed">
           {questions}
         </pre>
       )}

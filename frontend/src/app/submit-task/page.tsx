@@ -74,22 +74,24 @@ function SubmitTaskForm() {
       title: t.title,
       notes: t.description || f.notes,
     }));
-    toast.info(`Selected: ${t.title}`);
+    toast.info(`Selected task: ${t.title}`);
   };
 
   if (!approved) {
     return (
-      <div className="mx-auto max-w-lg text-center space-y-4 py-12">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-amber-500/20">
-          <Lock className="h-8 w-8 text-amber-500" />
+      <div className="mx-auto max-w-lg text-center space-y-4 py-16 px-4">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-50 border border-amber-200">
+          <Lock className="h-8 w-8 text-amber-600" />
         </div>
-        <h2 className="text-xl font-bold">Task submission locked</h2>
-        <p className="text-sm text-muted-foreground">
-          Submit Task unlocks after admin approves your registration. Check your dashboard for
-          approval status.
+        <h2 className="text-2xl font-black text-slate-900">Task Submission Locked</h2>
+        <p className="text-sm font-medium text-slate-600 leading-relaxed">
+          Task submissions unlock automatically once an admin verifies your student account.
+          Check your student portal dashboard for real-time status.
         </p>
         <Link href="/dashboard">
-          <Button>Back to dashboard</Button>
+          <Button className="bg-[#2563eb] hover:bg-blue-700 text-white font-bold rounded-xl px-6">
+            Return to Student Dashboard
+          </Button>
         </Link>
       </div>
     );
@@ -122,7 +124,7 @@ function SubmitTaskForm() {
 
       if (data.success) {
         updateUser({ xp: (user.xp || 0) + 25, coins: (user.coins || 0) + 10 });
-        toast.success("Task submitted! Admin will review within 48 hours.");
+        toast.success("Task submitted! Mentors will review within 48 hours.");
         setMyTasks((prev) => [data.data, ...prev]);
         setForm({
           weekNumber: "",
@@ -150,22 +152,21 @@ function SubmitTaskForm() {
       : "Submit Task";
 
   return (
-    <div className="mx-auto max-w-xl space-y-6">
-      <div className="pai-gradient-border rounded-2xl border border-violet-500/20 bg-violet-500/5 p-5">
+    <div className="mx-auto max-w-xl space-y-6 p-4">
+      <div className="rounded-2xl border border-blue-200 bg-blue-50/60 p-5">
         <div className="flex items-start gap-3">
-          <IndianRupee className="mt-0.5 h-6 w-6 shrink-0 text-violet-400" />
+          <IndianRupee className="mt-0.5 h-6 w-6 shrink-0 text-[#2563eb]" />
           <div>
-            <h2 className="font-semibold text-foreground">
-              Registration was <span className="text-emerald-500">free</span> — pay on task only
+            <h2 className="font-extrabold text-slate-900 text-sm sm:text-base">
+              Zero Signup Fee — <span className="text-emerald-600">Free Registration</span>
             </h2>
-            <p className="mt-1 text-sm pai-subtext">
-              Logged in as <strong>{user?.email}</strong>. Internship fee (₹{taskFee || "—"}) is
-              collected only when you submit your final task, not at signup.
+            <p className="mt-1 text-xs font-semibold text-slate-600">
+              Account: <strong>{user?.email}</strong>. Evaluation fee (₹{taskFee || 0}) is charged only upon submitting final domain tasks.
             </p>
             {taskPaid && (
-              <p className="mt-2 flex items-center gap-1 text-sm text-emerald-400">
-                <CheckCircle2 className="h-4 w-4" />
-                Task fee paid — ready to submit
+              <p className="mt-2 flex items-center gap-1 text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 w-fit">
+                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                Evaluation Fee Verified — Ready to Submit
               </p>
             )}
           </div>
@@ -173,35 +174,35 @@ function SubmitTaskForm() {
       </div>
 
       {assignedTasks.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Tasks assigned for your domain</CardTitle>
-            <CardDescription className="pai-subtext">
-              Admin-assigned schedule — click a task to fill the form
+        <Card className="border-[#2563eb]/20 shadow-xs">
+          <CardHeader className="bg-slate-50/50 border-b border-slate-100 pb-3">
+            <CardTitle className="text-base font-black text-slate-900">Assigned Domain Schedule</CardTitle>
+            <CardDescription className="text-xs font-bold text-slate-500">
+              Click any assigned week below to auto-populate form
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-2">
+          <CardContent className="p-4 space-y-2">
             {assignedTasks.map((t) => (
               <button
                 key={t._id}
                 type="button"
                 onClick={() => pickAssignedTask(t)}
-                className="w-full rounded-lg border border-violet-500/20 bg-violet-500/5 p-3 text-left text-sm hover:border-violet-500/40"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-left hover:border-[#2563eb] hover:bg-blue-50/50 transition-all"
               >
-                <p className="font-medium text-violet-300">
+                <p className="font-extrabold text-[#2563eb] text-sm">
                   {t.weekNumber} — {t.title}
                 </p>
                 {t.description && (
-                  <p className="mt-1 text-xs text-muted-foreground line-clamp-2">{t.description}</p>
+                  <p className="mt-1 text-xs font-medium text-slate-600 line-clamp-2">{t.description}</p>
                 )}
-                <p className="mt-1 text-xs text-muted-foreground">
+                <p className="mt-1 text-[11px] font-semibold text-slate-500">
                   {t.dueDate &&
-                    `Due: ${new Date(t.dueDate).toLocaleDateString("en-IN", {
+                    `Due Date: ${new Date(t.dueDate).toLocaleDateString("en-IN", {
                       day: "numeric",
                       month: "short",
                       year: "numeric",
                     })}`}
-                  {t.feeAmount != null && t.feeAmount > 0 && ` · Fee: ₹${t.feeAmount}`}
+                  {t.feeAmount != null && t.feeAmount > 0 && ` • Fee: ₹${t.feeAmount}`}
                 </p>
               </button>
             ))}
@@ -210,32 +211,32 @@ function SubmitTaskForm() {
       )}
 
       {myTasks.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Your submissions</CardTitle>
+        <Card className="border-[#2563eb]/20 shadow-xs">
+          <CardHeader className="bg-slate-50/50 border-b border-slate-100 pb-3">
+            <CardTitle className="text-base font-black text-slate-900">Your Submissions</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-2">
+          <CardContent className="p-4 space-y-2">
             {myTasks.map((t) => (
               <div
                 key={t._id}
-                className="flex items-center justify-between rounded-lg border border-white/10 p-3 text-sm"
+                className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-3 text-xs font-semibold"
               >
                 <div>
-                  <p className="font-medium">{t.title}</p>
-                  <p className="text-xs text-muted-foreground">{t.weekNumber}</p>
+                  <p className="font-extrabold text-slate-900">{t.title}</p>
+                  <p className="text-slate-500">{t.weekNumber}</p>
                 </div>
                 <span
                   className={
                     t.status === "approved"
-                      ? "text-emerald-500"
+                      ? "text-emerald-600 font-extrabold flex items-center gap-1"
                       : t.status === "rejected"
-                        ? "text-red-400"
-                        : "text-amber-500"
+                        ? "text-red-600 font-extrabold"
+                        : "text-amber-600 font-extrabold flex items-center gap-1"
                   }
                 >
-                  {t.status === "approved" && <CheckCircle2 className="inline h-3 w-3 mr-1" />}
-                  {t.status === "pending" && <Clock className="inline h-3 w-3 mr-1" />}
-                  {t.status}
+                  {t.status === "approved" && <CheckCircle2 className="h-3.5 w-3.5" />}
+                  {t.status === "pending" && <Clock className="h-3.5 w-3.5" />}
+                  <span className="capitalize">{t.status}</span>
                 </span>
               </div>
             ))}
@@ -243,85 +244,109 @@ function SubmitTaskForm() {
         </Card>
       )}
 
-      <Card className="pai-gradient-border">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-foreground">
-            <Upload className="h-6 w-6 text-violet-400" />
-            Submit Internship Task
+      <Card className="border-[#2563eb]/25 shadow-sm">
+        <CardHeader className="bg-slate-50/50 border-b border-slate-100 pb-3">
+          <CardTitle className="flex items-center gap-2 text-lg font-black text-slate-900">
+            <Upload className="h-5 w-5 text-[#2563eb]" />
+            Submit Internship Assignment
           </CardTitle>
-          <CardDescription className="pai-subtext">
-            Upload your final project link after admin approval.
+          <CardDescription className="text-xs font-bold text-slate-500">
+            Provide your live GitHub, Google Drive, or Demo URL below
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-6">
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="mb-1.5 block text-sm font-medium pai-subtext">Internship domain</label>
+            <div className="space-y-1.5">
+              <label className="text-xs font-extrabold text-slate-800 block">Internship Domain</label>
               <select
-                className="pai-input flex h-11 w-full rounded-xl px-4 text-sm text-foreground"
+                className="w-full rounded-xl border border-slate-300 bg-slate-50 p-2.5 text-xs font-bold text-slate-900 focus:border-[#2563eb] focus:outline-none"
                 value={form.domain}
                 onChange={(e) => setForm({ ...form, domain: e.target.value })}
               >
                 {INTERNSHIP_DOMAINS.map((d) => (
-                  <option key={d.id} value={d.id} className="bg-slate-900">
+                  <option key={d.id} value={d.id}>
                     {d.title}
                   </option>
                 ))}
               </select>
             </div>
-            <div className="rounded-xl border border-violet-500/20 bg-violet-500/5 p-4 space-y-3">
-              <p className="text-sm font-semibold text-violet-600 dark:text-violet-300">
-                Profile details (required)
+
+            <div className="rounded-xl border border-blue-200 bg-blue-50/50 p-4 space-y-3">
+              <p className="text-xs font-extrabold text-[#2563eb] uppercase tracking-wider">
+                Student Profile Links (Required for evaluation)
               </p>
               <Input
-                placeholder="LinkedIn URL"
+                placeholder="LinkedIn Profile URL"
                 value={form.linkedin}
                 onChange={(e) => setForm({ ...form, linkedin: e.target.value })}
+                className="rounded-xl border-slate-300 bg-white text-xs font-semibold focus:border-[#2563eb]"
                 required
               />
               <Input
-                placeholder="GitHub URL"
+                placeholder="GitHub Profile URL"
                 value={form.github}
                 onChange={(e) => setForm({ ...form, github: e.target.value })}
+                className="rounded-xl border-slate-300 bg-white text-xs font-semibold focus:border-[#2563eb]"
                 required
               />
               <Input
-                placeholder="Resume link (Google Drive / PDF)"
+                placeholder="Resume Drive / PDF Link"
                 value={form.resumeUrl}
                 onChange={(e) => setForm({ ...form, resumeUrl: e.target.value })}
+                className="rounded-xl border-slate-300 bg-white text-xs font-semibold focus:border-[#2563eb]"
                 required
               />
             </div>
-            <Input
-              placeholder="Week number (e.g. Week 4 — Final)"
-              value={form.weekNumber}
-              onChange={(e) => setForm({ ...form, weekNumber: e.target.value })}
-              required
-            />
-            <Input
-              placeholder="Task title"
-              value={form.title}
-              onChange={(e) => setForm({ ...form, title: e.target.value })}
-              required
-            />
-            <Input
-              placeholder="Google Drive / GitHub / Live demo link"
-              value={form.submissionUrl}
-              onChange={(e) => setForm({ ...form, submissionUrl: e.target.value })}
-              required
-            />
-            <textarea
-              className="pai-input flex min-h-[80px] w-full rounded-xl p-4 text-sm text-foreground"
-              placeholder="Notes for mentor (optional)"
-              value={form.notes}
-              onChange={(e) => setForm({ ...form, notes: e.target.value })}
-            />
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-extrabold text-slate-800 block">Week Number</label>
+              <Input
+                placeholder="e.g. Week 1 or Week 4 — Final"
+                value={form.weekNumber}
+                onChange={(e) => setForm({ ...form, weekNumber: e.target.value })}
+                className="rounded-xl border-slate-300 bg-slate-50 text-xs font-semibold focus:border-[#2563eb]"
+                required
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-extrabold text-slate-800 block">Assignment Title</label>
+              <Input
+                placeholder="Task title"
+                value={form.title}
+                onChange={(e) => setForm({ ...form, title: e.target.value })}
+                className="rounded-xl border-slate-300 bg-slate-50 text-xs font-semibold focus:border-[#2563eb]"
+                required
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-extrabold text-slate-800 block">Project Submission URL</label>
+              <Input
+                placeholder="GitHub Repository / Google Drive / Live URL"
+                value={form.submissionUrl}
+                onChange={(e) => setForm({ ...form, submissionUrl: e.target.value })}
+                className="rounded-xl border-slate-300 bg-slate-50 text-xs font-semibold focus:border-[#2563eb]"
+                required
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-extrabold text-slate-800 block">Notes for Evaluator (Optional)</label>
+              <textarea
+                className="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-xs font-medium focus:border-[#2563eb] focus:outline-none min-h-[80px]"
+                placeholder="Notes for mentor..."
+                value={form.notes}
+                onChange={(e) => setForm({ ...form, notes: e.target.value })}
+              />
+            </div>
+
             <Button
               type="submit"
-              className="w-full"
+              className="w-full bg-[#2563eb] hover:bg-blue-700 text-white font-bold h-11 rounded-xl shadow-xs"
               disabled={submitting || paying || paymentLoading}
             >
-              {paying || submitting ? "Please wait..." : submitLabel}
+              {paying || submitting ? "Processing..." : submitLabel}
             </Button>
           </form>
         </CardContent>
