@@ -5,6 +5,9 @@ import { useRouter } from "next/navigation";
 import { DashboardSidebar } from "@/components/dashboard/sidebar";
 import { useAuthStore } from "@/store/auth-store";
 
+import { DashboardNavbar } from "@/components/dashboard/dashboard-navbar";
+import { Footer } from "@/components/landing/footer";
+
 export default function DashboardLayout({
   children,
 }: {
@@ -42,9 +45,15 @@ export default function DashboardLayout({
   if (!token) return null;
 
   return (
-    <div className="flex min-h-screen">
-      <DashboardSidebar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
-      <main className="flex-1 overflow-auto p-4 pb-20 md:p-8">{children}</main>
+    <div className="flex min-h-screen flex-col">
+      <DashboardNavbar isAdmin={false} onToggleSidebar={() => setMobileOpen(!mobileOpen)} />
+      <div className="flex flex-1 min-h-0">
+        <DashboardSidebar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
+        <main className="flex-1 flex flex-col justify-between overflow-auto min-w-0">
+          <div className="p-4 pb-12 md:p-8 flex-1">{children}</div>
+          <Footer />
+        </main>
+      </div>
     </div>
   );
 }
