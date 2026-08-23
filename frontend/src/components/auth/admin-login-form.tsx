@@ -52,8 +52,10 @@ function AdminLoginFormInner() {
         router.push(redirect);
       }
     } catch (err: unknown) {
-      const res = (err as { response?: { data?: { message?: string } } })?.response?.data;
-      toast.error(res?.message || "Admin login failed. Check email and password.");
+      const axiosErr = err as { response?: { data?: { message?: string } }; code?: string };
+      const msg = axiosErr?.response?.data?.message
+        || (axiosErr?.code === "ERR_NETWORK" ? "Server not reachable. Make sure backend is running." : "Admin login failed. Check email and password.");
+      toast.error(msg);
     } finally {
       setLoading(false);
     }

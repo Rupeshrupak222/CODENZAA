@@ -8,6 +8,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/landing/footer";
 import { Button } from "@/components/ui/button";
 import { INTERNSHIP_DOMAINS } from "@/data/internship-domains";
+import { useAuthStore } from "@/store/auth-store";
 
 const categories = [
   "All Courses",
@@ -22,6 +23,7 @@ const categories = [
 
 function CoursesContent() {
   const searchParams = useSearchParams();
+  const { user, token } = useAuthStore();
   const initialCategory = searchParams.get("category") || "All Courses";
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
 
@@ -103,9 +105,9 @@ function CoursesContent() {
                     <span className="text-sm font-black text-emerald-600">Free Access</span>
                   </div>
 
-                  <Link href={`/signup?domain=${domain.id}`}>
+                  <Link href={`/courses/${domain.id}`}>
                     <Button size="sm" variant="accent" className="font-extrabold text-xs h-9 shadow-sm">
-                      Enroll Now <ArrowRight className="h-3.5 w-3.5 ml-1" />
+                      {user && token ? "Enroll Now" : "View Details"} <ArrowRight className="h-3.5 w-3.5 ml-1" />
                     </Button>
                   </Link>
                 </div>

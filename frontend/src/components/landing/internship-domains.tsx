@@ -1,14 +1,43 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { INTERNSHIP_DOMAINS } from "@/data/internship-domains";
+import { useAuthStore } from "@/store/auth-store";
+import api from "@/lib/api";
 
 export function InternshipDomains({ limit }: { limit?: number }) {
   const domains = limit ? INTERNSHIP_DOMAINS.slice(0, limit) : INTERNSHIP_DOMAINS;
+  const { user, token, updateUser } = useAuthStore();
+  const router = useRouter();
+
+  const handleEnroll = async (domainId: string) => {
+    if (!token || !user) {
+      // Not logged in — go to signup with domain pre-selected
+      router.push(`/signup?domain=${domainId}`);
+      return;
+    }
+
+    // Already logged in — update the user's domain directly
+    try {
+      const { data } = await api.patch("/users/profile", {
+        internshipDomain: domainId,
+        selectedDomain: domainId,
+      });
+      if (data.success) {
+        updateUser({ internshipDomain: domainId, selectedDomain: domainId });
+        toast.success("Domain enrolled successfully!");
+        router.push("/dashboard");
+      }
+    } catch {
+      toast.error("Failed to enroll. Please try again.");
+    }
+  };
 
   return (
     <section id="domains" className="px-4 py-20 bg-[#ffffff] pai-page-bg">
@@ -59,11 +88,14 @@ export function InternshipDomains({ limit }: { limit?: number }) {
                       </li>
                     ))}
                   </ul>
-                  <Link href={`/signup?domain=${domain.id}`} className="mt-4">
-                    <Button variant="accent" size="sm" className="w-full font-black text-xs h-9 shadow-sm">
-                      Apply Now <ArrowRight className="h-3.5 w-3.5 ml-1" />
-                    </Button>
-                  </Link>
+                  <Button
+                    variant="accent"
+                    size="sm"
+                    className="w-full font-black text-xs h-9 shadow-sm mt-4"
+                    onClick={() => handleEnroll(domain.id)}
+                  >
+                    {user && token ? "Enroll Now" : "Apply Now"} <ArrowRight className="h-3.5 w-3.5 ml-1" />
+                  </Button>
                 </CardContent>
               </Card>
             </motion.div>

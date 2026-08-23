@@ -2,6 +2,7 @@ import { Router } from "express";
 import {
   getPublicFeeSettings,
   getMyPaymentStatus,
+  getMyPaymentHistory,
   createPaymentOrder,
   confirmRazorpayPayment,
   submitManualPaymentProof,
@@ -13,6 +14,7 @@ const router = Router();
 
 router.get("/settings", getPublicFeeSettings);
 router.get("/my-status", protect, getMyPaymentStatus);
+router.get("/my-history", protect, getMyPaymentHistory);
 router.post("/create-order", protect, createPaymentOrder);
 router.post("/confirm", protect, confirmRazorpayPayment);
 router.post(

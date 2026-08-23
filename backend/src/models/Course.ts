@@ -26,6 +26,8 @@ export interface ICourse extends Document {
   quizzes: IQuiz[];
   enrolledCount: number;
   isPublished: boolean;
+  price: number;
+  isFree: boolean;
   createdBy: mongoose.Types.ObjectId;
   createdAt: Date;
   updatedAt: Date;
@@ -62,6 +64,8 @@ const courseSchema = new Schema<ICourse>(
     quizzes: [quizSchema],
     enrolledCount: { type: Number, default: 0 },
     isPublished: { type: Boolean, default: true },
+    price: { type: Number, default: 0 },
+    isFree: { type: Boolean, default: true },
     createdBy: { type: Schema.Types.ObjectId, ref: "User" },
   },
   { timestamps: true }

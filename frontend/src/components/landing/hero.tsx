@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Sparkles, Award, BookOpen, GraduationCap, Send } from "lucide-react";
+import { CheckCircle2, Sparkles, Award, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { HERO_HIGHLIGHTS, HERO_STATS, SITE_CONFIG, ONLINE_DEGREES } from "@/data/site-content";
-import { INTERNSHIP_DOMAINS } from "@/data/internship-domains";
+import { HERO_HIGHLIGHTS, HERO_STATS, SITE_CONFIG } from "@/data/site-content";
 
 const dynamicWords = [
   "Web Development",
@@ -22,17 +21,6 @@ export function Hero() {
   const [wordIndex, setWordIndex] = useState(0);
   const [text, setText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
-
-  // Inquiry Form State
-  const [formTab, setFormTab] = useState<"courses" | "degrees">("courses");
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    selectedOption: "",
-    message: "",
-  });
-  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     const currentFullWord = dynamicWords[wordIndex];
@@ -57,20 +45,6 @@ export function Hero() {
 
     return () => clearTimeout(timer);
   }, [text, isDeleting, wordIndex]);
-
-  const handleSubmitInquiry = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.name || !formData.phone || !formData.email) {
-      alert("Please fill all required fields.");
-      return;
-    }
-    setSubmitted(true);
-    setTimeout(() => {
-      alert("✅ Inquiry submitted successfully! Our career counselor will contact you within 24 hours.");
-      setSubmitted(false);
-      setFormData({ name: "", email: "", phone: "", selectedOption: "", message: "" });
-    }, 500);
-  };
 
   return (
     <section className="relative px-4 pb-16 pt-32 md:pt-36 bg-[#ffffff] pai-page-bg text-slate-800 overflow-hidden min-h-[90vh] flex items-center">
@@ -173,136 +147,57 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* RIGHT SIDE: Tabbed Admission & Demo Inquiry Form */}
+          {/* RIGHT SIDE: AI Hero Image */}
           <div className="lg:col-span-5 w-full max-w-md mx-auto">
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.15 }}
-              className="rounded-3xl border border-[#2563eb]/25 bg-[#ffffff] p-5 sm:p-6 shadow-2xl relative text-slate-800"
+              className="relative"
             >
-              {/* Form Gradient Accent Bar */}
-              <div className="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-[#00c6ff] via-[#2563eb] to-[#7c3aed] rounded-t-3xl" />
+              {/* Glow behind the image */}
+              <div className="absolute -inset-4 bg-gradient-to-br from-[#2563eb]/20 via-[#00c6ff]/10 to-[#7c3aed]/15 blur-3xl rounded-full opacity-70" />
 
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h3 className="text-lg font-black text-slate-900">Book Free Consultation</h3>
-                  <p className="text-xs text-slate-500 font-semibold">Get guidance from career experts</p>
-                </div>
-                <div className="p-2 rounded-xl bg-[#2563eb]/10 border border-[#2563eb]/20 text-[#2563eb]">
-                  <Send className="h-5 w-5" />
+              {/* Image Card */}
+              <div className="relative rounded-3xl border border-[#2563eb]/20 bg-gradient-to-br from-blue-50 via-white to-cyan-50 p-6 shadow-xl overflow-hidden">
+                {/* Decorative gradient circles */}
+                <div className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-[#2563eb]/10 blur-2xl" />
+                <div className="absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-[#00c6ff]/10 blur-2xl" />
+
+                <div className="relative z-10 flex flex-col items-center text-center">
+                  {/* AI Image */}
+                  <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-lg">
+                    <img
+                      src="/hero-ai.svg"
+                      alt="AI and Technology - Students learning with AI"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+
+                  {/* Text below image */}
+                  <div className="mt-5 space-y-2">
+                    <h3 className="text-lg font-bold text-slate-900">Start Learning Today</h3>
+                    <p className="text-xs text-slate-500 font-medium max-w-xs">
+                      Join 10,000+ students building real projects with industry mentors
+                    </p>
+                  </div>
+
+                  {/* Quick action buttons */}
+                  <div className="flex gap-2 mt-5">
+                    <Link href="/courses">
+                      <Button size="sm" className="h-9 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-md">
+                        <BookOpen className="h-3.5 w-3.5 mr-1.5" />
+                        Explore Courses
+                      </Button>
+                    </Link>
+                    <Link href="/domains">
+                      <Button size="sm" variant="outline" className="h-9 border-blue-200 text-blue-600 hover:bg-blue-50 text-xs font-bold rounded-xl">
+                        View Domains
+                      </Button>
+                    </Link>
+                  </div>
                 </div>
               </div>
-
-              {/* Form Category Tabs */}
-              <div className="flex gap-2 mb-4 p-1 rounded-xl bg-slate-100 border border-slate-200">
-                <button
-                  type="button"
-                  onClick={() => setFormTab("courses")}
-                  className={`flex-1 py-1.5 rounded-lg text-xs font-black transition flex items-center justify-center gap-1.5 ${
-                    formTab === "courses"
-                      ? "bg-[#2563eb] text-white shadow-md"
-                      : "text-slate-600 hover:text-[#2563eb]"
-                  }`}
-                >
-                  <BookOpen className="h-3.5 w-3.5" />
-                  Tech Courses
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFormTab("degrees")}
-                  className={`flex-1 py-1.5 rounded-lg text-xs font-black transition flex items-center justify-center gap-1.5 ${
-                    formTab === "degrees"
-                      ? "bg-[#2563eb] text-white shadow-md"
-                      : "text-slate-600 hover:text-[#2563eb]"
-                  }`}
-                >
-                  <GraduationCap className="h-3.5 w-3.5" />
-                  Online Degrees
-                </button>
-              </div>
-
-              <form onSubmit={handleSubmitInquiry} className="space-y-3">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Full Name <span className="text-[#2563eb]">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Rahul Kumar"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#2563eb] focus:outline-none transition"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Email Address <span className="text-[#2563eb]">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="e.g. rupeshrupak609@gmail.com"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#2563eb] focus:outline-none transition"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Phone Number <span className="text-[#2563eb]">*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="8292244709"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#2563eb] focus:outline-none transition"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Select {formTab === "courses" ? "Course Track" : "Degree Program"}
-                  </label>
-                  <select
-                    value={formData.selectedOption}
-                    onChange={(e) => setFormData({ ...formData, selectedOption: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-[#2563eb] focus:outline-none transition"
-                  >
-                    <option value="">Select an option</option>
-                    {formTab === "courses"
-                      ? INTERNSHIP_DOMAINS.map((domain) => (
-                          <option key={domain.id} value={domain.title}>
-                            {domain.title} ({domain.duration})
-                          </option>
-                        ))
-                      : ONLINE_DEGREES.map((deg) => (
-                          <option key={deg.name} value={deg.name}>
-                            {deg.name} - {deg.desc}
-                          </option>
-                        ))}
-                  </select>
-                </div>
-
-                <Button
-                  type="submit"
-                  disabled={submitted}
-                  variant="accent"
-                  className="w-full h-11 mt-2 font-black text-sm shadow-md group justify-center"
-                >
-                  {submitted ? "Submitting..." : "Submit Inquiry Now"}
-                  <ArrowRight className="h-4 w-4 ml-1.5 transition-transform group-hover:translate-x-1" />
-                </Button>
-
-                <p className="text-[11px] text-center text-slate-500 mt-2 font-semibold">
-                  🔒 100% Privacy Protected. Callback within 24 hours.
-                </p>
-              </form>
             </motion.div>
           </div>
         </div>

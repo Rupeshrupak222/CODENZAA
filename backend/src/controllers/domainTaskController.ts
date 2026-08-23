@@ -127,3 +127,64 @@ export const listDomainTasksForStudent = async (
     return sendError(res, "Failed to load tasks", 500);
   }
 };
+
+/** Get domain tasks for ALL enrolled courses of the user */
+export const listAllEnrolledDomainTasks = async (
+  req: AuthRequest,
+  res: Response
+): Promise<Response> => {
+  try {
+    if (!req.user) return sendError(res, "Unauthorized", 401);
+
+    const { CourseProgress } = await import("../models/CourseProgress.js");
+
+    // Get all enrolled courses
+    const progressList = await CourseProgress.find({ user: req.user._id }).populate(
+      "course",
+      "title category duration"
+    );
+
+    // Extract domainIds from enrolled courses (category field stores domainId)
+    const enrolledDomains: { domainId: string; title: string; duration: string }[] = [];
+    for (const prog of progressList) {
+      const course = prog.course as unknown as { category?: string; title?: string; duration?: string };
+      if (course?.category) {
+        enrolledDomains.push({
+          domainId: course.category,
+          title: course.title || course.category,
+          duration: course.duration || "4-6 weeks",
+        });
+      }
+    }
+
+    // If user has no enrollments, fallback to primary domain
+    if (enrolledDomains.length === 0) {
+      const fallbackDomain = req.user.internshipDomain || req.user.selectedDomain;
+      if (fallbackDomain) {
+        enrolledDomains.push({ domainId: fallbackDomain, title: fallbackDomain, duration: "6 weeks" });
+      }
+    }
+
+    // Fetch tasks for all enrolled domains
+    const domainIds = enrolledDomains.map((d) => d.domainId);
+    const allTasks = await DomainTask.find({ domainId: { $in: domainIds }, isActive: true }).sort({
+      domainId: 1,
+      sortOrder: 1,
+      weekNumber: 1,
+    });
+
+    // Group tasks by domainId
+    const tasksByDomain: Record<string, unknown[]> = {};
+    for (const task of allTasks) {
+      if (!tasksByDomain[task.domainId]) tasksByDomain[task.domainId] = [];
+      tasksByDomain[task.domainId].push(task);
+    }
+
+    return sendSuccess(res, {
+      enrolledDomains,
+      tasksByDomain,
+    });
+  } catch {
+    return sendError(res, "Failed to load tasks", 500);
+  }
+};

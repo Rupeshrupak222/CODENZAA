@@ -102,9 +102,9 @@ function SignupWizardInner() {
         }
       }
     } catch (err: unknown) {
-      const msg =
-        (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-        "Registration failed";
+      const axiosErr = err as { response?: { data?: { message?: string } }; message?: string; code?: string };
+      const msg = axiosErr?.response?.data?.message
+        || (axiosErr?.code === "ERR_NETWORK" ? "Server not reachable. Make sure backend is running." : "Registration failed");
       toast.error(msg);
     } finally {
       setLoading(false);

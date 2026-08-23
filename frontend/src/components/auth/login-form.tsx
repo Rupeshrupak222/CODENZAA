@@ -54,7 +54,12 @@ function LoginFormInner() {
         router.push(`/verify-otp?email=${encodeURIComponent(res.data.email)}`);
         return;
       }
-      toast.error(res?.message || "Login failed");
+      const axiosErr = err as { code?: string };
+      if (!res?.message && axiosErr?.code === "ERR_NETWORK") {
+        toast.error("Server not reachable. Make sure backend is running.");
+      } else {
+        toast.error(res?.message || "Login failed");
+      }
     } finally {
       setLoading(false);
     }

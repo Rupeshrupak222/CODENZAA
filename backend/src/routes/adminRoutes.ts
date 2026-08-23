@@ -40,6 +40,10 @@ import {
   setStudentPaymentPlan,
   bulkLoadPaymentPlans,
 } from "../controllers/paymentController.js";
+import {
+  getAdminCoursePayments,
+  verifyCoursePaymentAdmin,
+} from "../controllers/coursePaymentController.js";
 import { protect, authorize } from "../middleware/auth.js";
 
 const router = Router();
@@ -80,6 +84,9 @@ router.post("/payment-plans/bulk", bulkLoadPaymentPlans);
 
 router.get("/tasks", getAdminTasks);
 router.patch("/tasks/:id/review", reviewTask);
+
+router.get("/course-payments", getAdminCoursePayments);
+router.patch("/course-payments/:id/verify", verifyCoursePaymentAdmin);
 
 router.get("/domain-tasks", listDomainTasksAdmin);
 router.post("/domain-tasks", createDomainTask);

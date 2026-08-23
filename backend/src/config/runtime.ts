@@ -6,6 +6,7 @@ export const FRONTEND_URL =
 export const ALLOWED_ORIGINS = [
   "https://plusalphaintern.vercel.app",
   "http://localhost:3000",
+  "http://localhost:3001",
 ];
 
 export const isProduction = process.env.NODE_ENV === "production";

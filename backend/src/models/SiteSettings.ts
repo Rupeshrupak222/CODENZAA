@@ -18,7 +18,7 @@ export interface ISiteSettings extends Document {
 
 const siteSettingsSchema = new Schema<ISiteSettings>(
   {
-    internshipTotalFee: { type: Number, default: 999 },
+    internshipTotalFee: { type: Number, default: 99 },
     registrationFeePercent: { type: Number, default: 0, min: 0, max: 100 },
     taskFeePercent: { type: Number, default: 100, min: 0, max: 100 },
     currency: { type: String, default: "INR" },
@@ -26,7 +26,7 @@ const siteSettingsSchema = new Schema<ISiteSettings>(
     supportEmail: { type: String, default: "rupeshrupak609@gmail.com" },
     supportPhone: { type: String, default: "" },
     address: { type: String, default: "Jaipur, Rajasthan, India" },
-    razorpayEnabled: { type: Boolean, default: false },
+    razorpayEnabled: { type: Boolean, default: true },
     upiId: { type: String, default: "" },
     upiPayeeName: { type: String, default: "Codenza" },
     paymentInstructions: {
@@ -42,7 +42,11 @@ export const SiteSettings = mongoose.model<ISiteSettings>("SiteSettings", siteSe
 export const getSiteSettings = async (): Promise<ISiteSettings> => {
   let settings = await SiteSettings.findOne();
   if (!settings) {
-    settings = await SiteSettings.create({});
+    settings = await SiteSettings.create({
+      internshipTotalFee: 99,
+      registrationFeePercent: 0,
+      taskFeePercent: 100,
+    });
   }
   return settings;
 };

@@ -84,6 +84,21 @@ export const getMyPaymentStatus = async (
   }
 };
 
+export const getMyPaymentHistory = async (
+  req: AuthRequest,
+  res: Response
+): Promise<Response> => {
+  try {
+    if (!req.user) return sendError(res, "Unauthorized", 401);
+    const payments = await Payment.find({ user: req.user._id })
+      .sort({ createdAt: -1 })
+      .limit(50);
+    return sendSuccess(res, payments);
+  } catch {
+    return sendError(res, "Failed to fetch payment history", 500);
+  }
+};
+
 export const createPaymentOrder = async (
   req: AuthRequest,
   res: Response
@@ -131,18 +146,29 @@ export const createPaymentOrder = async (
     const amountPaise = amount * 100;
 
     const razorpay = getRazorpay();
+    const keyId = process.env.RAZORPAY_KEY_ID;
     let orderId: string;
+    let manualMode = false;
 
-    if (razorpay && settings.razorpayEnabled) {
-      const order = await razorpay.orders.create({
-        amount: amountPaise,
-        currency: settings.currency,
-        receipt: `pai_${phase}_${req.user._id}_${Date.now()}`,
-        notes: { userId: req.user._id.toString(), phase },
-      });
-      orderId = order.id;
+    // If Razorpay keys exist, try to create order; otherwise manual mode
+    if (razorpay && keyId) {
+      try {
+        const order = await razorpay.orders.create({
+          amount: amountPaise,
+          currency: settings.currency,
+          receipt: `pai_${phase}_${req.user._id}_${Date.now()}`,
+          notes: { userId: req.user._id.toString(), phase },
+        });
+        orderId = order.id;
+      } catch (rzpErr) {
+        // Razorpay order creation failed — still return keyId for frontend checkout
+        console.warn("Razorpay order creation failed:", rzpErr);
+        orderId = `rzp_local_${phase}_${Date.now()}`;
+        manualMode = false; // Still open frontend Razorpay
+      }
     } else {
       orderId = `manual_${phase}_${Date.now()}`;
+      manualMode = !keyId; // If keyId exists, not manual mode
     }
 
     const payment = await Payment.create({
@@ -162,7 +188,7 @@ export const createPaymentOrder = async (
       phase,
       paymentId: payment._id,
       keyId: process.env.RAZORPAY_KEY_ID,
-      manualMode: !razorpay || !settings.razorpayEnabled,
+      manualMode,
     });
   } catch (err) {
     console.error(err);

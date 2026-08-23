@@ -4,7 +4,11 @@ import { sendSuccess, sendError } from "../utils/apiResponse.js";
 import { Notification } from "../models/Notification.js";
 import { calcProfileCompletion } from "../utils/tokens.js";
 import { submitTask, getMyTasks } from "../controllers/taskController.js";
-import { listDomainTasksForStudent } from "../controllers/domainTaskController.js";
+import { listDomainTasksForStudent, listAllEnrolledDomainTasks } from "../controllers/domainTaskController.js";
+import { getMyCoursePayments, createCoursePaymentOrder, confirmCoursePayment, submitCourseManualProof } from "../controllers/coursePaymentController.js";
+import { getStudentDashboard } from "../controllers/dashboardController.js";
+
+import { uploadPaymentProof } from "../middleware/uploadPaymentProof.js";
 
 const router = Router();
 
@@ -33,6 +37,8 @@ router.patch(
   }
 );
 
+router.get("/dashboard", protect, getStudentDashboard);
+
 router.get("/profile", protect, async (req: AuthRequest, res: Response) => {
   if (!req.user) return sendError(res, "Unauthorized", 401);
   return sendSuccess(res, req.user);
@@ -41,6 +47,11 @@ router.get("/profile", protect, async (req: AuthRequest, res: Response) => {
 router.post("/tasks/submit", protect, submitTask);
 router.get("/tasks/me", protect, getMyTasks);
 router.get("/domain-tasks", protect, listDomainTasksForStudent);
+router.get("/domain-tasks/all", protect, listAllEnrolledDomainTasks);
+router.get("/course-payments", protect, getMyCoursePayments);
+router.post("/course-payments/create-order", protect, createCoursePaymentOrder);
+router.post("/course-payments/confirm", protect, confirmCoursePayment);
+router.post("/course-payments/manual-proof", protect, uploadPaymentProof.single("proof"), submitCourseManualProof);
 
 router.patch("/profile", protect, async (req: AuthRequest, res: Response) => {
   try {
