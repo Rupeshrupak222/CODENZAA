@@ -17,6 +17,8 @@ import {
   createAdminInternship,
   updateAdminInternship,
   deleteAdminInternship,
+  getAssignmentDashboard,
+  assignTaskToStudent,
 } from "../controllers/adminController.js";
 import {
   adminListBlogs,
@@ -117,5 +119,8 @@ router.get("/domain-tasks", listDomainTasksAdmin);
 router.post("/domain-tasks", createDomainTask);
 router.put("/domain-tasks/:id", updateDomainTask);
 router.delete("/domain-tasks/:id", deleteDomainTask);
+
+router.get("/assignment-dashboard", getAssignmentDashboard);
+router.post("/assign-task", assignTaskToStudent);
 
 export default router;

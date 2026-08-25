@@ -9,6 +9,9 @@ import { sendSuccess, sendError } from "../utils/apiResponse.js";
 import { sendApprovalEmail } from "../utils/email.js";
 import { Notification } from "../models/Notification.js";
 import { Certificate } from "../models/Certificate.js";
+import { DomainTask } from "../models/DomainTask.js";
+import { TaskSubmission } from "../models/TaskSubmission.js";
+import { CourseProgress } from "../models/CourseProgress.js";
 
 export const getDashboardStats = async (
   _req: AuthRequest,
@@ -428,5 +431,177 @@ export const deleteAdminInternship = async (
     return sendSuccess(res, null, "Internship deleted");
   } catch {
     return sendError(res, "Failed to delete internship", 500);
+  }
+};
+
+export const getAssignmentDashboard = async (
+  _req: AuthRequest,
+  res: Response
+): Promise<Response> => {
+  try {
+    // Get all approved students
+    const students = await User.find({
+      role: "student",
+      approvedByAdmin: true,
+    }).select("name email selectedDomain internshipDomain");
+
+    // Get all course progress records
+    const courseProgressRecords = await CourseProgress.find()
+      .populate("course", "title")
+      .lean();
+
+    // Get all domain tasks (these represent assigned work)
+    const domainTasks = await DomainTask.find({ isActive: true }).lean();
+
+    // Get all task submissions
+    const submissions = await TaskSubmission.find()
+      .populate("user", "name email")
+      .sort({ createdAt: -1 })
+      .lean();
+
+    // Build a map of courseProgress by user
+    const progressByUser = new Map<string, Array<{ courseId: string; courseTitle: string; progress: number }>>();
+    for (const cp of courseProgressRecords) {
+      const userId = cp.user.toString();
+      if (!progressByUser.has(userId)) {
+        progressByUser.set(userId, []);
+      }
+      const courseData = cp.course as unknown as { _id: string; title?: string };
+      progressByUser.get(userId)!.push({
+        courseId: courseData._id?.toString() || "",
+        courseTitle: (courseData as { title?: string }).title || "Unknown Course",
+        progress: cp.progress,
+      });
+    }
+
+    // Build a map of domain tasks by domainId
+    const tasksByDomain = new Map<string, typeof domainTasks>();
+    for (const task of domainTasks) {
+      const key = task.domainId.toLowerCase();
+      if (!tasksByDomain.has(key)) {
+        tasksByDomain.set(key, []);
+      }
+      tasksByDomain.get(key)!.push(task);
+    }
+
+    // Build a map of submissions by userId
+    const submissionsByUser = new Map<string, typeof submissions>();
+    for (const sub of submissions) {
+      const userId = (sub.user as unknown as { _id: string })?._id?.toString() || sub.user?.toString() || "";
+      if (!submissionsByUser.has(userId)) {
+        submissionsByUser.set(userId, []);
+      }
+      submissionsByUser.get(userId)!.push(sub);
+    }
+
+    // Calculate stats
+    const totalAssigned = domainTasks.length;
+    const totalReceived = submissions.length;
+    const totalPending = submissions.filter((s) => s.status === "pending").length;
+    const totalStudents = students.length;
+
+    // Build per-student data
+    const studentList = students.map((student) => {
+      const studentId = (student._id as unknown as string).toString();
+      const domain = (student.selectedDomain || student.internshipDomain || "").toLowerCase();
+      const assignedTasks = tasksByDomain.get(domain) || [];
+      const studentSubmissions = submissionsByUser.get(studentId) || [];
+      const courses = progressByUser.get(studentId) || [];
+
+      const weeksAssigned = assignedTasks.map((t) => t.weekNumber);
+      const weeksSubmitted = studentSubmissions.map((s) => s.weekNumber);
+      const weeksPending = weeksAssigned.filter((w) => !weeksSubmitted.includes(w));
+
+      return {
+        _id: studentId,
+        name: student.name,
+        email: student.email,
+        domain: student.selectedDomain || student.internshipDomain || "N/A",
+        courses,
+        weeksAssigned,
+        weeksSubmitted,
+        weeksPending,
+        totalAssigned: weeksAssigned.length,
+        totalSubmitted: weeksSubmitted.length,
+        totalPending: weeksPending.length,
+      };
+    });
+
+    // Recent submissions (last 10)
+    const recentSubmissions = submissions.slice(0, 10).map((sub) => {
+      const userData = sub.user as unknown as { _id?: string; name?: string; email?: string };
+      return {
+        _id: (sub as unknown as { _id: string })._id,
+        studentName: userData?.name || "Unknown",
+        studentEmail: userData?.email || "",
+        weekNumber: sub.weekNumber,
+        title: sub.title,
+        status: sub.status,
+        submissionUrl: sub.submissionUrl,
+        createdAt: sub.createdAt,
+      };
+    });
+
+    return sendSuccess(res, {
+      stats: {
+        totalStudents,
+        totalAssigned,
+        totalReceived,
+        totalPending,
+      },
+      students: studentList,
+      recentSubmissions,
+    });
+  } catch (err) {
+    console.error("Assignment dashboard error:", err);
+    return sendError(res, "Failed to fetch assignment dashboard", 500);
+  }
+};
+
+export const assignTaskToStudent = async (
+  req: AuthRequest,
+  res: Response
+): Promise<Response> => {
+  try {
+    const { studentId, domainId, weekNumber, title, description, dueDate } = req.body;
+
+    if (!studentId || !domainId || !weekNumber || !title) {
+      return sendError(res, "studentId, domainId, weekNumber, and title are required", 400);
+    }
+
+    // Check student exists
+    const student = await User.findById(studentId);
+    if (!student) return sendError(res, "Student not found", 404);
+
+    // Create or find existing DomainTask for this domain + week
+    let domainTask = await DomainTask.findOne({
+      domainId: domainId,
+      weekNumber: String(weekNumber),
+    });
+
+    if (!domainTask) {
+      domainTask = await DomainTask.create({
+        domainId,
+        weekNumber: String(weekNumber),
+        title: title.trim(),
+        description: description?.trim() || "",
+        dueDate: dueDate ? new Date(dueDate) : undefined,
+        isActive: true,
+      });
+    }
+
+    // Create notification for the student
+    await Notification.create({
+      user: studentId,
+      title: "New Assignment Assigned",
+      message: `Week ${weekNumber}: ${title}. ${dueDate ? `Due: ${new Date(dueDate).toLocaleDateString("en-IN")}` : ""}`.trim(),
+      type: "info",
+      link: "/submit-task",
+    });
+
+    return sendSuccess(res, domainTask, "Task assigned successfully", 201);
+  } catch (err) {
+    console.error("Assign task error:", err);
+    return sendError(res, "Failed to assign task", 500);
   }
 };
