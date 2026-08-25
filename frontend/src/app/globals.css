@@ -185,3 +185,25 @@ body {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45);
 }
+
+
+/* Force pointer cursor on all interactive elements */
+button,
+a,
+[role="button"],
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+select,
+summary,
+label[for],
+[tabindex]:not([tabindex="-1"]) {
+  cursor: pointer !important;
+}
+
+/* Disabled elements should show not-allowed */
+button:disabled,
+input:disabled,
+select:disabled {
+  cursor: not-allowed !important;
+}

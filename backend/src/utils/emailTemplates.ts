@@ -98,7 +98,7 @@ export const offerLetterEmailHtml = (params: {
   startDate: string;
   duration: string;
 }) => {
-  const logoUrl = `${clientUrl}/logo.png`;
+  const domainTitle = params.domain || "Software Development";
   return `
 <!DOCTYPE html>
 <html>
@@ -108,39 +108,48 @@ export const offerLetterEmailHtml = (params: {
     <tr><td align="center">
       <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.06);">
 
-        <!-- Header with Logo -->
+        <!-- Header -->
         <tr><td style="background:#1a237e;padding:28px 32px;text-align:center;">
-          <img src="${logoUrl}" alt="Codenza" width="50" height="50" style="border-radius:10px;margin-bottom:10px;" />
-          <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:800;letter-spacing:0.5px;">CODENZA</h1>
-          <p style="margin:5px 0 0;color:rgba(255,255,255,0.7);font-size:11px;letter-spacing:1.5px;">INNOVATIVE SOLUTIONS & ADVANCED IT SERVICES</p>
+          <h1 style="margin:0;color:#ffffff;font-size:24px;font-weight:800;letter-spacing:0.5px;">CODENZA</h1>
+          <p style="margin:6px 0 0;color:rgba(255,255,255,0.7);font-size:11px;letter-spacing:1.5px;">IT SOLUTIONS & TRAINING COMPANY</p>
         </td></tr>
 
-        <!-- Blue accent bar -->
+        <!-- Accent bar -->
         <tr><td style="background:linear-gradient(90deg,#4fc3f7,#1a237e);height:4px;"></td></tr>
 
         <!-- Body -->
         <tr><td style="padding:32px 36px;color:#333333;font-size:14px;line-height:1.7;">
 
-          <h2 style="color:#1a237e;font-size:18px;margin:0 0 20px;text-align:center;font-weight:800;">📄 INTERNSHIP OFFER LETTER</h2>
+          <h2 style="color:#1a237e;font-size:18px;margin:0 0 6px;text-align:center;font-weight:800;">INTERNSHIP OFFER LETTER</h2>
+          <p style="text-align:center;color:#888;font-size:12px;margin:0 0 24px;">Congratulations! Internship Opportunity at Codenza</p>
 
-          <p style="margin:0 0 16px;color:#555;">Date: <strong style="color:#111;">${params.startDate}</strong></p>
+          <p style="margin:0 0 20px;color:#555;">Date: <strong style="color:#111;">${params.startDate}</strong></p>
 
           <p style="margin:0 0 14px;">Dear <strong style="color:#1a237e;">${params.name}</strong>,</p>
 
-          <p style="margin:0 0 16px;color:#333;">
-            Congratulations! We are pleased to offer you the position of <strong>Software Development Intern</strong> at <strong style="color:#1a237e;">Codenza</strong>. This offer is based on your qualifications, skills, and successful completion of our selection process.
+          <p style="margin:0 0 12px;color:#333;">
+            <strong>Congratulations!</strong>
           </p>
 
-          <!-- Details Table -->
-          <table width="100%" style="margin:20px 0;border-collapse:collapse;font-size:13px;">
+          <p style="margin:0 0 16px;color:#333;">
+            We are pleased to offer you the position of <strong>${domainTitle} Intern</strong> at <strong style="color:#1a237e;">Codenza IT Solutions & Training Company</strong>. Your selection is based on your qualifications, technical skills, learning attitude, and successful completion of our screening process.
+          </p>
+
+          <p style="margin:0 0 16px;color:#333;">
+            At Codenza, we are committed to helping students and fresh graduates gain practical industry exposure through hands-on projects, mentorship, and professional training programs. We believe this internship will provide you with valuable experience to enhance your technical and professional skills.
+          </p>
+
+          <!-- Internship Details Table -->
+          <p style="margin:20px 0 10px;font-weight:700;color:#1a237e;font-size:15px;">Internship Details</p>
+          <table width="100%" style="margin:0 0 20px;border-collapse:collapse;font-size:13px;">
             <tr>
               <td style="padding:10px 14px;background:#f5f7fa;border:1px solid #e0e5ec;font-weight:700;color:#555;width:140px;">Designation</td>
-              <td style="padding:10px 14px;border:1px solid #e0e5ec;color:#111;font-weight:600;">Software Development Intern</td>
+              <td style="padding:10px 14px;border:1px solid #e0e5ec;color:#111;font-weight:600;">${domainTitle} Intern</td>
             </tr>
-            ${params.domain ? `<tr>
+            <tr>
               <td style="padding:10px 14px;background:#f5f7fa;border:1px solid #e0e5ec;font-weight:700;color:#555;">Department</td>
-              <td style="padding:10px 14px;border:1px solid #e0e5ec;color:#111;font-weight:600;">${params.domain}</td>
-            </tr>` : ""}
+              <td style="padding:10px 14px;border:1px solid #e0e5ec;color:#111;font-weight:600;">${params.domain || "Technology"}</td>
+            </tr>
             <tr>
               <td style="padding:10px 14px;background:#f5f7fa;border:1px solid #e0e5ec;font-weight:700;color:#555;">Joining Date</td>
               <td style="padding:10px 14px;border:1px solid #e0e5ec;color:#111;font-weight:600;">${params.startDate}</td>
@@ -151,53 +160,56 @@ export const offerLetterEmailHtml = (params: {
             </tr>
             <tr>
               <td style="padding:10px 14px;background:#f5f7fa;border:1px solid #e0e5ec;font-weight:700;color:#555;">Work Mode</td>
-              <td style="padding:10px 14px;border:1px solid #e0e5ec;color:#111;font-weight:600;">Remote (Work from Home)</td>
+              <td style="padding:10px 14px;border:1px solid #e0e5ec;color:#111;font-weight:600;">Remote (Work From Home)</td>
             </tr>
             <tr>
-              <td style="padding:10px 14px;background:#f5f7fa;border:1px solid #e0e5ec;font-weight:700;color:#555;">Registration</td>
+              <td style="padding:10px 14px;background:#f5f7fa;border:1px solid #e0e5ec;font-weight:700;color:#555;">Registration Fee</td>
               <td style="padding:10px 14px;border:1px solid #e0e5ec;color:#059669;font-weight:700;">FREE</td>
             </tr>
           </table>
 
-          <p style="margin:16px 0 8px;font-weight:700;color:#1a237e;">Your Role:</p>
-          <ul style="color:#333;padding-left:18px;margin:6px 0 16px;font-size:13px;line-height:1.8;">
-            <li>Work on assigned projects with professionalism</li>
-            <li>Complete weekly tasks within deadlines</li>
-            <li>Collaborate with team & maintain company ethics</li>
-            <li>Deliver quality work consistently</li>
+          <!-- Roles & Responsibilities -->
+          <p style="margin:20px 0 10px;font-weight:700;color:#1a237e;font-size:15px;">Your Role & Responsibilities</p>
+          <p style="margin:0 0 8px;color:#333;font-size:13px;">As an Intern, you will:</p>
+          <ul style="color:#333;padding-left:18px;margin:6px 0 16px;font-size:13px;line-height:2;">
+            <li>Work on real-time industry projects and assignments.</li>
+            <li>Learn and apply modern technologies and tools.</li>
+            <li>Complete tasks and project milestones within deadlines.</li>
+            <li>Participate in training sessions, workshops, and team discussions.</li>
+            <li>Follow professional ethics, company policies, and best practices.</li>
+            <li>Collaborate with mentors and team members to achieve project goals.</li>
+            <li>Opportunity for Future Collaboration Based on Performance.</li>
           </ul>
 
-          <p style="margin:16px 0 8px;font-weight:700;color:#1a237e;">What You Will Receive:</p>
-          <ul style="color:#333;padding-left:18px;margin:6px 0 16px;font-size:13px;line-height:1.8;">
-            <li>✅ Official Internship <strong>Completion Certificate</strong></li>
-            <li>✅ <strong>Letter of Recommendation</strong> (LOR)</li>
-            <li>✅ Real-world <strong>project experience</strong></li>
-            <li>✅ <strong>LinkedIn-verified</strong> credential</li>
-            <li>✅ Opportunity for <strong>PPO</strong></li>
-          </ul>
-
-          <p style="margin:16px 0;color:#555;font-size:12px;background:#f9fafb;padding:12px;border-radius:8px;border:1px solid #e5e7eb;">
-            ⏰ This offer is valid for <strong>7 days</strong> from the date of issue. A nominal course fee of ₹99 applies after enrollment.
+          <!-- Why Codenza -->
+          <p style="margin:20px 0 10px;font-weight:700;color:#1a237e;font-size:15px;">Why Choose Codenza?</p>
+          <p style="margin:0 0 16px;color:#333;font-size:13px;line-height:1.7;">
+            Codenza IT Solutions & Training Company focuses on providing industry-relevant training and practical experience that helps students become job-ready professionals. Our programs are designed to strengthen technical knowledge, improve problem-solving abilities, and prepare candidates for future career opportunities in the IT industry.
           </p>
 
-          <!-- CTA -->
-          <p style="text-align:center;margin:28px 0;">
-            <a href="${clientUrl}/dashboard" style="display:inline-block;background:#1a237e;color:#fff;text-decoration:none;padding:14px 36px;border-radius:8px;font-weight:700;font-size:14px;">Accept Offer & Start →</a>
+          <p style="margin:0 0 16px;color:#333;font-size:13px;line-height:1.7;">
+            We are excited to welcome you to the Codenza family and look forward to supporting your learning and professional growth.
           </p>
 
-          <p style="color:#888;font-size:12px;">📎 Your official Offer Letter PDF is attached to this email.</p>
+          <!-- Confirmation note -->
+          <p style="margin:16px 0;color:#333;font-size:13px;background:#f0f7ff;padding:14px;border-radius:8px;border:1px solid #bfdbfe;">
+            Please confirm your acceptance by logging into your dashboard. Your official Offer Letter PDF is attached to this email.
+          </p>
+
+          <p style="margin:0 0 4px;color:#333;font-size:13px;">We wish you a productive and successful internship journey with Codenza.</p>
 
           <hr style="border:none;border-top:1px solid #eee;margin:24px 0;" />
 
-          <p style="margin:0;color:#333;">Best Regards,</p>
-          <p style="margin:4px 0 0;color:#1a237e;font-weight:700;">Team Codenza</p>
-          <p style="margin:2px 0 0;color:#888;font-size:11px;">Founder & CEO | Jaipur, Rajasthan</p>
+          <p style="margin:0;color:#333;font-size:13px;">Best Regards,</p>
+          <p style="margin:4px 0 0;color:#1a237e;font-weight:700;font-size:13px;">HR Department</p>
+          <p style="margin:2px 0 0;color:#555;font-size:12px;">Codenza IT Solutions & Training Company</p>
+          <p style="margin:8px 0 0;color:#1a237e;font-style:italic;font-size:11px;">"Empowering Students Through Skills, Innovation & Industry Experience."</p>
 
         </td></tr>
 
         <!-- Footer -->
         <tr><td style="padding:16px 32px;background:#f5f7fa;border-top:1px solid #e5e7eb;text-align:center;">
-          <p style="margin:0;color:#999;font-size:10px;">© ${new Date().getFullYear()} Codenza | MSME Registered | Jaipur, Rajasthan, India</p>
+          <p style="margin:0;color:#999;font-size:10px;">© ${new Date().getFullYear()} Codenza IT Solutions & Training | MSME Registered | Jaipur, Rajasthan, India</p>
           <p style="margin:3px 0 0;color:#999;font-size:10px;">This is an official communication. Please do not share.</p>
         </td></tr>
 
