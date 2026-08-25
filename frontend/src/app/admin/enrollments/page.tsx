@@ -46,6 +46,12 @@ export default function AdminEnrollmentsPage() {
     return matchesSearch && matchesDomain;
   });
 
+  // Pagination
+  const [page, setPage] = useState(1);
+  const perPage = 15;
+  const totalPages = Math.ceil(filteredUsers.length / perPage);
+  const paginatedUsers = filteredUsers.slice((page - 1) * perPage, page * perPage);
+
   const exportCSV = () => {
     const headers = ["Name,Email,Domain,Approved,Signup Date"];
     const rows = filteredUsers.map((u) =>
@@ -124,7 +130,7 @@ export default function AdminEnrollmentsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 font-semibold text-slate-800">
-                {filteredUsers.map((u) => {
+                {paginatedUsers.map((u) => {
                   const domainId = u.internshipDomain || u.selectedDomain;
                   const domainObj = INTERNSHIP_DOMAINS.find((d) => d.id === domainId);
                   return (
@@ -164,6 +170,35 @@ export default function AdminEnrollmentsPage() {
           )}
         </CardContent>
       </Card>
+
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3">
+          <p className="text-xs font-semibold text-slate-500">
+            Showing {(page - 1) * perPage + 1}–{Math.min(page * perPage, filteredUsers.length)} of {filteredUsers.length}
+          </p>
+          <div className="flex gap-2">
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={page <= 1}
+              onClick={() => setPage((p) => p - 1)}
+              className="text-xs font-bold h-8 rounded-lg"
+            >
+              Previous
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={page >= totalPages}
+              onClick={() => setPage((p) => p + 1)}
+              className="text-xs font-bold h-8 rounded-lg"
+            >
+              Next
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

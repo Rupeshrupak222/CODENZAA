@@ -24,20 +24,26 @@ export default function AdminUsersPage() {
   const [roleFilter, setRoleFilter] = useState("student");
   const [search, setSearch] = useState("");
   const [actionId, setActionId] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const perPage = 20;
 
   const load = () => {
     setLoading(true);
     api
-      .get("/admin/users", { params: { role: roleFilter, limit: 100 } })
+      .get("/admin/users", { params: { role: roleFilter, limit: perPage, page } })
       .then(({ data }) => {
-        if (data.success) setUsers(data.data.users || []);
+        if (data.success) {
+          setUsers(data.data.users || []);
+          setTotal(data.data.total || 0);
+        }
       })
       .finally(() => setLoading(false));
   };
 
   useEffect(() => {
     load();
-  }, [roleFilter]);
+  }, [roleFilter, page]);
 
   const verify = async (id: string) => {
     setActionId(id);
@@ -287,6 +293,35 @@ export default function AdminUsersPage() {
           )}
         </CardContent>
       </Card>
+
+      {/* Pagination */}
+      {total > perPage && (
+        <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3">
+          <p className="text-xs font-semibold text-slate-500">
+            Showing {(page - 1) * perPage + 1}–{Math.min(page * perPage, total)} of {total}
+          </p>
+          <div className="flex gap-2">
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={page <= 1}
+              onClick={() => setPage((p) => p - 1)}
+              className="text-xs font-bold h-8 rounded-lg"
+            >
+              Previous
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={page * perPage >= total}
+              onClick={() => setPage((p) => p + 1)}
+              className="text-xs font-bold h-8 rounded-lg"
+            >
+              Next
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

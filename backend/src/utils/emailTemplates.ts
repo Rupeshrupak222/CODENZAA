@@ -91,3 +91,120 @@ export const otpEmailHtml = (otp: string) =>
     <p style="font-size:36px;font-weight:700;letter-spacing:10px;color:#fff;text-align:center;margin:24px 0;">${otp}</p>
     <p style="color:#a1a1aa;font-size:13px;text-align:center;">Expires in 10 minutes</p>
   `);
+
+export const offerLetterEmailHtml = (params: {
+  name: string;
+  domain?: string;
+  startDate: string;
+  duration: string;
+}) => {
+  const logoUrl = `${clientUrl}/logo.png`;
+  return `
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
+<body style="margin:0;padding:0;background:#f0f4f8;font-family:'Segoe UI',system-ui,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f0f4f8;padding:32px 16px;">
+    <tr><td align="center">
+      <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.06);">
+
+        <!-- Header with Logo -->
+        <tr><td style="background:#1a237e;padding:28px 32px;text-align:center;">
+          <img src="${logoUrl}" alt="Codenza" width="50" height="50" style="border-radius:10px;margin-bottom:10px;" />
+          <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:800;letter-spacing:0.5px;">CODENZA</h1>
+          <p style="margin:5px 0 0;color:rgba(255,255,255,0.7);font-size:11px;letter-spacing:1.5px;">INNOVATIVE SOLUTIONS & ADVANCED IT SERVICES</p>
+        </td></tr>
+
+        <!-- Blue accent bar -->
+        <tr><td style="background:linear-gradient(90deg,#4fc3f7,#1a237e);height:4px;"></td></tr>
+
+        <!-- Body -->
+        <tr><td style="padding:32px 36px;color:#333333;font-size:14px;line-height:1.7;">
+
+          <h2 style="color:#1a237e;font-size:18px;margin:0 0 20px;text-align:center;font-weight:800;">📄 INTERNSHIP OFFER LETTER</h2>
+
+          <p style="margin:0 0 16px;color:#555;">Date: <strong style="color:#111;">${params.startDate}</strong></p>
+
+          <p style="margin:0 0 14px;">Dear <strong style="color:#1a237e;">${params.name}</strong>,</p>
+
+          <p style="margin:0 0 16px;color:#333;">
+            Congratulations! We are pleased to offer you the position of <strong>Software Development Intern</strong> at <strong style="color:#1a237e;">Codenza</strong>. This offer is based on your qualifications, skills, and successful completion of our selection process.
+          </p>
+
+          <!-- Details Table -->
+          <table width="100%" style="margin:20px 0;border-collapse:collapse;font-size:13px;">
+            <tr>
+              <td style="padding:10px 14px;background:#f5f7fa;border:1px solid #e0e5ec;font-weight:700;color:#555;width:140px;">Designation</td>
+              <td style="padding:10px 14px;border:1px solid #e0e5ec;color:#111;font-weight:600;">Software Development Intern</td>
+            </tr>
+            ${params.domain ? `<tr>
+              <td style="padding:10px 14px;background:#f5f7fa;border:1px solid #e0e5ec;font-weight:700;color:#555;">Department</td>
+              <td style="padding:10px 14px;border:1px solid #e0e5ec;color:#111;font-weight:600;">${params.domain}</td>
+            </tr>` : ""}
+            <tr>
+              <td style="padding:10px 14px;background:#f5f7fa;border:1px solid #e0e5ec;font-weight:700;color:#555;">Joining Date</td>
+              <td style="padding:10px 14px;border:1px solid #e0e5ec;color:#111;font-weight:600;">${params.startDate}</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 14px;background:#f5f7fa;border:1px solid #e0e5ec;font-weight:700;color:#555;">Duration</td>
+              <td style="padding:10px 14px;border:1px solid #e0e5ec;color:#111;font-weight:600;">${params.duration}</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 14px;background:#f5f7fa;border:1px solid #e0e5ec;font-weight:700;color:#555;">Work Mode</td>
+              <td style="padding:10px 14px;border:1px solid #e0e5ec;color:#111;font-weight:600;">Remote (Work from Home)</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 14px;background:#f5f7fa;border:1px solid #e0e5ec;font-weight:700;color:#555;">Registration</td>
+              <td style="padding:10px 14px;border:1px solid #e0e5ec;color:#059669;font-weight:700;">FREE</td>
+            </tr>
+          </table>
+
+          <p style="margin:16px 0 8px;font-weight:700;color:#1a237e;">Your Role:</p>
+          <ul style="color:#333;padding-left:18px;margin:6px 0 16px;font-size:13px;line-height:1.8;">
+            <li>Work on assigned projects with professionalism</li>
+            <li>Complete weekly tasks within deadlines</li>
+            <li>Collaborate with team & maintain company ethics</li>
+            <li>Deliver quality work consistently</li>
+          </ul>
+
+          <p style="margin:16px 0 8px;font-weight:700;color:#1a237e;">What You Will Receive:</p>
+          <ul style="color:#333;padding-left:18px;margin:6px 0 16px;font-size:13px;line-height:1.8;">
+            <li>✅ Official Internship <strong>Completion Certificate</strong></li>
+            <li>✅ <strong>Letter of Recommendation</strong> (LOR)</li>
+            <li>✅ Real-world <strong>project experience</strong></li>
+            <li>✅ <strong>LinkedIn-verified</strong> credential</li>
+            <li>✅ Opportunity for <strong>PPO</strong></li>
+          </ul>
+
+          <p style="margin:16px 0;color:#555;font-size:12px;background:#f9fafb;padding:12px;border-radius:8px;border:1px solid #e5e7eb;">
+            ⏰ This offer is valid for <strong>7 days</strong> from the date of issue. A nominal course fee of ₹99 applies after enrollment.
+          </p>
+
+          <!-- CTA -->
+          <p style="text-align:center;margin:28px 0;">
+            <a href="${clientUrl}/dashboard" style="display:inline-block;background:#1a237e;color:#fff;text-decoration:none;padding:14px 36px;border-radius:8px;font-weight:700;font-size:14px;">Accept Offer & Start →</a>
+          </p>
+
+          <p style="color:#888;font-size:12px;">📎 Your official Offer Letter PDF is attached to this email.</p>
+
+          <hr style="border:none;border-top:1px solid #eee;margin:24px 0;" />
+
+          <p style="margin:0;color:#333;">Best Regards,</p>
+          <p style="margin:4px 0 0;color:#1a237e;font-weight:700;">Team Codenza</p>
+          <p style="margin:2px 0 0;color:#888;font-size:11px;">Founder & CEO | Jaipur, Rajasthan</p>
+
+        </td></tr>
+
+        <!-- Footer -->
+        <tr><td style="padding:16px 32px;background:#f5f7fa;border-top:1px solid #e5e7eb;text-align:center;">
+          <p style="margin:0;color:#999;font-size:10px;">© ${new Date().getFullYear()} Codenza | MSME Registered | Jaipur, Rajasthan, India</p>
+          <p style="margin:3px 0 0;color:#999;font-size:10px;">This is an official communication. Please do not share.</p>
+        </td></tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+};
+

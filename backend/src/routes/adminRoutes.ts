@@ -43,7 +43,12 @@ import {
 import {
   getAdminCoursePayments,
   verifyCoursePaymentAdmin,
+  getAdminPaymentHistory,
 } from "../controllers/coursePaymentController.js";
+import {
+  sendOfferLetter,
+  sendBulkOfferLetters,
+} from "../controllers/offerLetterController.js";
 import { protect, authorize } from "../middleware/auth.js";
 
 const router = Router();
@@ -86,7 +91,27 @@ router.get("/tasks", getAdminTasks);
 router.patch("/tasks/:id/review", reviewTask);
 
 router.get("/course-payments", getAdminCoursePayments);
+router.get("/course-payments/history", getAdminPaymentHistory);
 router.patch("/course-payments/:id/verify", verifyCoursePaymentAdmin);
+
+router.post("/offer-letter/send", sendOfferLetter);
+router.post("/offer-letter/send-bulk", sendBulkOfferLetters);
+
+// Test email endpoint
+router.post("/test-email", async (req: import("express").Request, res: import("express").Response) => {
+  const { sendEmail, isSmtpConfigured } = await import("../utils/email.js");
+  const to = (req.body as { to?: string }).to || process.env.SMTP_USER || "";
+  if (!isSmtpConfigured()) {
+    res.json({ success: false, message: "SMTP not configured. Check SMTP_USER and SMTP_PASS in .env" });
+    return;
+  }
+  try {
+    await sendEmail(to, "Test Email from Codenza Admin", `<h2>✅ Email is working!</h2><p>If you received this, your SMTP configuration is correct.</p><p>Sent at: ${new Date().toLocaleString("en-IN")}</p>`);
+    res.json({ success: true, message: `Test email sent to ${to}` });
+  } catch (err) {
+    res.json({ success: false, message: `Failed: ${(err as Error).message}` });
+  }
+});
 
 router.get("/domain-tasks", listDomainTasksAdmin);
 router.post("/domain-tasks", createDomainTask);

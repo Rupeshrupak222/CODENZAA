@@ -385,3 +385,84 @@ export const verifyCoursePaymentAdmin = async (
     return sendError(res, "Verification failed", 500);
   }
 };
+
+/**
+ * Admin: Get payment history grouped by students.
+ * Returns list of students who have any payment records, with their course-wise breakdown.
+ */
+export const getAdminPaymentHistory = async (
+  req: AuthRequest,
+  res: Response
+): Promise<Response> => {
+  try {
+    const { search } = req.query;
+
+    // Get all course payments with user and course info
+    const payments = await CoursePayment.find()
+      .populate("user", "name email phone selectedDomain internshipDomain avatar profilePhoto college")
+      .populate("course", "title category duration price")
+      .sort({ createdAt: -1 });
+
+    // Group by user
+    const userMap = new Map<string, {
+      user: any;
+      payments: any[];
+      totalPaid: number;
+      courseCount: number;
+    }>();
+
+    for (const payment of payments) {
+      if (!payment.user) continue;
+      const userId = (payment.user as any)._id.toString();
+
+      if (!userMap.has(userId)) {
+        userMap.set(userId, {
+          user: payment.user,
+          payments: [],
+          totalPaid: 0,
+          courseCount: 0,
+        });
+      }
+
+      const entry = userMap.get(userId)!;
+      entry.payments.push({
+        _id: payment._id,
+        course: payment.course,
+        amount: payment.amount,
+        status: payment.status,
+        createdAt: payment.createdAt,
+        verifiedAt: payment.verifiedAt,
+        metadata: payment.metadata,
+      });
+
+      if (payment.status === "paid" || payment.status === "verified") {
+        entry.totalPaid += payment.amount;
+      }
+      entry.courseCount++;
+    }
+
+    let result = Array.from(userMap.values());
+
+    // Filter by search query (name or email)
+    if (search) {
+      const q = (search as string).toLowerCase();
+      result = result.filter(
+        (r) =>
+          r.user.name?.toLowerCase().includes(q) ||
+          r.user.email?.toLowerCase().includes(q)
+      );
+    }
+
+    // Sort by most recent payment
+    result.sort((a, b) => {
+      const aDate = a.payments[0]?.createdAt || 0;
+      const bDate = b.payments[0]?.createdAt || 0;
+      return new Date(bDate).getTime() - new Date(aDate).getTime();
+    });
+
+    return sendSuccess(res, result);
+  } catch (err) {
+    console.error("getAdminPaymentHistory error:", err);
+    return sendError(res, "Failed to fetch payment history", 500);
+  }
+};

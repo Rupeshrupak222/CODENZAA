@@ -5,7 +5,6 @@ import { useRouter, usePathname } from "next/navigation";
 import { useAuthStore } from "@/store/auth-store";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import { DashboardNavbar } from "@/components/dashboard/dashboard-navbar";
-import { Footer } from "@/components/landing/footer";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -51,9 +50,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <DashboardNavbar isAdmin={true} onToggleSidebar={() => setMobileOpen(!mobileOpen)} />
       <div className="flex flex-1 min-h-0">
         <AdminSidebar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
-        <div className="flex-1 flex flex-col justify-between overflow-auto min-w-0">
+        <div className="flex-1 flex flex-col overflow-auto min-w-0">
           <div className="flex-1">{children}</div>
-          <Footer />
         </div>
       </div>
     </div>

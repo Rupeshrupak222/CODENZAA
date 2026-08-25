@@ -76,16 +76,26 @@ export default function AdminPaymentsPage() {
           </p>
         </div>
 
-        <select
-          className="h-10 rounded-xl border border-slate-300 bg-white px-4 text-xs font-bold text-slate-800 focus:border-[#2563eb] focus:outline-none shadow-2xs self-start sm:self-auto"
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
-        >
-          <option value="pending">Pending Verification</option>
-          <option value="approved">Approved Payments</option>
-          <option value="rejected">Rejected Payments</option>
-          <option value="all">All Transactions</option>
-        </select>
+        <div className="flex items-center gap-3 self-start sm:self-auto">
+          <Button
+            variant="outline"
+            size="sm"
+            className="text-xs h-9 font-bold rounded-lg border-blue-200 text-blue-700 hover:bg-blue-50"
+            onClick={() => router.push("/admin/payments/history")}
+          >
+            <IndianRupee className="h-3.5 w-3.5 mr-1" /> Payment History
+          </Button>
+          <select
+            className="h-10 rounded-xl border border-slate-300 bg-white px-4 text-xs font-bold text-slate-800 focus:border-[#2563eb] focus:outline-none shadow-2xs"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+          >
+            <option value="pending">Pending Verification</option>
+            <option value="approved">Approved Payments</option>
+            <option value="rejected">Rejected Payments</option>
+            <option value="all">All Transactions</option>
+          </select>
+        </div>
       </div>
 
       {loading ? (
