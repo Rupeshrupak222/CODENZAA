@@ -170,7 +170,7 @@ export function Footer() {
 
       <div className="mx-auto mt-12 max-w-7xl border-t border-slate-200 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-bold text-slate-700">
         <p>
-          © 2026 <span className="font-extrabold text-[#2563eb]">Codenza</span>. All rights reserved.
+          © 2026 <span className="font-extrabold text-[#2563eb]">Codnza</span>. All rights reserved.
         </p>
         <div className="flex items-center gap-4 text-xs font-bold">
           <Link href="/privacy" className="text-slate-600 hover:text-[#2563eb] transition">

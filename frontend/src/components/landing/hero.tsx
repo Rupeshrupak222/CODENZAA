@@ -75,7 +75,7 @@ export function Hero() {
               className="inline-flex items-center gap-2 rounded-full border border-[#2563eb]/30 bg-[#2563eb]/10 px-3.5 py-1 text-xs font-bold text-[#2563eb] mb-4 shadow-sm"
             >
               <Sparkles className="h-3.5 w-3.5 text-[#00c6ff]" />
-              <span>Codenza — AI • Software • Solutions</span>
+              <span>Codnza — AI • Software • Solutions</span>
             </motion.div>
 
             <motion.h1

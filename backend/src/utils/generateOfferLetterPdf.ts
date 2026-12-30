@@ -12,7 +12,7 @@ interface OfferLetterData {
 }
 
 /**
- * Generate a single-page Offer Letter PDF — Codenza branded.
+ * Generate a single-page Offer Letter PDF — Codnza branded.
  */
 export const generateOfferLetterPdf = (data: OfferLetterData): Promise<Buffer> => {
   return new Promise((resolve, reject) => {
@@ -48,7 +48,7 @@ export const generateOfferLetterPdf = (data: OfferLetterData): Promise<Buffer> =
         .fontSize(22)
         .font("Helvetica-Bold")
         .fillColor("#1a237e")
-        .text("CODENZA", leftMargin + 60, headerY + 5, { width: contentWidth - 60 });
+        .text("CODNZA", leftMargin + 60, headerY + 5, { width: contentWidth - 60 });
 
       // Tagline
       doc
@@ -66,7 +66,7 @@ export const generateOfferLetterPdf = (data: OfferLetterData): Promise<Buffer> =
       doc
         .fontSize(7.5)
         .fillColor("#666666")
-        .text("www.codenza.in | rupeshrupak609@gmail.com | +91 9876543210", leftMargin + 60, headerY + 51);
+        .text("www.codnza.in | rupeshrupak609@gmail.com | +91 9876543210", leftMargin + 60, headerY + 51);
 
       // Header lines
       doc.strokeColor("#1a237e").lineWidth(2).moveTo(leftMargin, headerY + 66).lineTo(rightMargin, headerY + 66).stroke();
@@ -113,7 +113,7 @@ export const generateOfferLetterPdf = (data: OfferLetterData): Promise<Buffer> =
         .font("Helvetica")
         .fillColor("#222222")
         .text(
-          `Congratulations! We are pleased to offer you the position of Software Development Intern at Codenza. This offer is based on your qualifications, skills, and successful completion of our selection process. We are excited to welcome you to our team and look forward to your contribution in delivering innovative technology solutions.`,
+          `Congratulations! We are pleased to offer you the position of Software Development Intern at Codnza. This offer is based on your qualifications, skills, and successful completion of our selection process. We are excited to welcome you to our team and look forward to your contribution in delivering innovative technology solutions.`,
           { lineGap: 2.5, align: "justify" }
         );
 
@@ -156,7 +156,7 @@ export const generateOfferLetterPdf = (data: OfferLetterData): Promise<Buffer> =
       doc.strokeColor("#333333").lineWidth(0.5).moveTo(leftMargin, doc.y).lineTo(leftMargin + 140, doc.y).stroke();
       doc.moveDown(0.3);
       doc.fontSize(9).font("Helvetica-Bold").fillColor("#1a237e").text("Founder & CEO");
-      doc.fontSize(9).font("Helvetica").fillColor("#333333").text("Codenza");
+      doc.fontSize(9).font("Helvetica").fillColor("#333333").text("Codnza");
 
       // ========== FOOTER ==========
       const footerY = doc.page.height - 50;
@@ -166,7 +166,7 @@ export const generateOfferLetterPdf = (data: OfferLetterData): Promise<Buffer> =
         .font("Helvetica")
         .fillColor("#999999")
         .text("This is a computer-generated document and does not require a physical signature.", leftMargin, footerY + 6, { width: contentWidth, align: "center" });
-      doc.text(`© ${new Date().getFullYear()} Codenza | Jaipur, Rajasthan, India | All Rights Reserved`, { width: contentWidth, align: "center" });
+      doc.text(`© ${new Date().getFullYear()} Codnza | Jaipur, Rajasthan, India | All Rights Reserved`, { width: contentWidth, align: "center" });
 
       doc.end();
     } catch (err) {

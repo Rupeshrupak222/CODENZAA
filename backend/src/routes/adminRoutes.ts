@@ -108,7 +108,7 @@ router.post("/test-email", async (req: import("express").Request, res: import("e
     return;
   }
   try {
-    await sendEmail(to, "Test Email from Codenza Admin", `<h2>✅ Email is working!</h2><p>If you received this, your SMTP configuration is correct.</p><p>Sent at: ${new Date().toLocaleString("en-IN")}</p>`);
+    await sendEmail(to, "Test Email from Codnza Admin", `<h2>✅ Email is working!</h2><p>If you received this, your SMTP configuration is correct.</p><p>Sent at: ${new Date().toLocaleString("en-IN")}</p>`);
     res.json({ success: true, message: `Test email sent to ${to}` });
   } catch (err) {
     res.json({ success: false, message: `Failed: ${(err as Error).message}` });

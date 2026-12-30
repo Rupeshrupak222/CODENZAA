@@ -141,7 +141,7 @@ export default function MyCoursesPage() {
         key: keyId,
         amount: amount * 100,
         currency: currency || "INR",
-        name: "Codenza",
+        name: "Codnza",
         description: `Course: ${courseName}`,
         prefill: {
           name: user?.name || "",

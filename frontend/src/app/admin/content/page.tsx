@@ -86,7 +86,7 @@ export default function AdminContentPage() {
             Content & Articles Management
           </h1>
           <p className="mt-1 text-sm font-semibold text-slate-500">
-            Publish career guides, announcements, and platform articles for Codenza visitors.
+            Publish career guides, announcements, and platform articles for Codnza visitors.
           </p>
         </div>
       </div>
@@ -134,7 +134,7 @@ export default function AdminContentPage() {
                       <option value="Career & Tech">Career & Tech</option>
                       <option value="Internship Advice">Internship Advice</option>
                       <option value="AI Industry Updates">AI Industry Updates</option>
-                      <option value="Codenza News">Codenza News</option>
+                      <option value="Codnza News">Codnza News</option>
                     </select>
                   </div>
 

@@ -23,7 +23,7 @@ export default function AdminSettingsPage() {
     address: "Jaipur, Rajasthan, India",
     razorpayEnabled: true,
     upiId: "",
-    upiPayeeName: "Codenza",
+    upiPayeeName: "Codnza",
     paymentInstructions:
       "Pay via UPI using the ID below, then submit your transaction ID for verification.",
   });
@@ -42,7 +42,7 @@ export default function AdminSettingsPage() {
             address: s.address,
             razorpayEnabled: s.razorpayEnabled,
             upiId: s.upiId || "",
-            upiPayeeName: s.upiPayeeName || "Codenza",
+            upiPayeeName: s.upiPayeeName || "Codnza",
             paymentInstructions: s.paymentInstructions || "",
           });
         }
@@ -81,7 +81,7 @@ export default function AdminSettingsPage() {
         <div>
           <h1 className="flex items-center gap-2.5 text-2xl sm:text-3xl font-black text-slate-900">
             <Settings className="h-8 w-8 text-[#2563eb]" />
-            Global Platform Settings — Codenza
+            Global Platform Settings — Codnza
           </h1>
           <p className="mt-1 text-sm font-semibold text-slate-500">
             Configure fee structures, manual UPI payment gateways, and support details.
@@ -170,7 +170,7 @@ export default function AdminSettingsPage() {
                         id="upiId"
                         value={form.upiId}
                         onChange={(e) => setForm({ ...form, upiId: e.target.value })}
-                        placeholder="e.g. codenza@upi"
+                        placeholder="e.g. codnza@upi"
                         className="rounded-xl border-slate-300 bg-slate-50 text-xs font-semibold focus:border-[#2563eb]"
                       />
                     </div>
@@ -183,7 +183,7 @@ export default function AdminSettingsPage() {
                         id="payeeName"
                         value={form.upiPayeeName}
                         onChange={(e) => setForm({ ...form, upiPayeeName: e.target.value })}
-                        placeholder="e.g. Codenza Tech"
+                        placeholder="e.g. Codnza Tech"
                         className="rounded-xl border-slate-300 bg-slate-50 text-xs font-semibold focus:border-[#2563eb]"
                       />
                     </div>

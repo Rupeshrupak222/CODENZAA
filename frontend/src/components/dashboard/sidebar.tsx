@@ -52,7 +52,7 @@ export function DashboardSidebar({
           <GraduationCap className="h-5 w-5 text-white" />
         </div>
         <div>
-          <p className="text-sm font-bold text-slate-900 leading-tight">Codenza</p>
+          <p className="text-sm font-bold text-slate-900 leading-tight">Codnza</p>
           <p className="text-[11px] text-slate-500 font-medium">Student Portal</p>
         </div>
       </div>

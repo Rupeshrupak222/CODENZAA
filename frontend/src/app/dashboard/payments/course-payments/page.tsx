@@ -112,7 +112,7 @@ export default function CoursePaymentsPage() {
         key: keyId,
         amount: amount * 100,
         currency: currency || "INR",
-        name: "Codenza",
+        name: "Codnza",
         description: `Course Payment: ${courseName}`,
         prefill: {
           name: user?.name || "",

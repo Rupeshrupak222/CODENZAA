@@ -92,7 +92,7 @@ export default function AdminCertificatesPage() {
                 <Sparkles className="h-5 w-5 text-[#2563eb]" /> Generate Credential
               </CardTitle>
               <CardDescription className="text-xs font-bold text-slate-500">
-                Select an enrolled student to issue an official Codenza certificate
+                Select an enrolled student to issue an official Codnza certificate
               </CardDescription>
             </CardHeader>
 

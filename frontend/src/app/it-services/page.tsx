@@ -33,7 +33,7 @@ export default function ITServicesPage() {
       <div className="mb-12 text-center">
         <h1 className="text-3xl font-bold md:text-4xl">IT Services</h1>
         <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
-          Bespoke digital solutions for startups and enterprises — built by the Codenza team.
+          Bespoke digital solutions for startups and enterprises — built by the Codnza team.
         </p>
       </div>
       <div className="grid gap-6 md:grid-cols-2">

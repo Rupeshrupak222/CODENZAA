@@ -29,7 +29,7 @@ export default function AdminInternshipsPage() {
 
   const [formData, setFormData] = useState({
     title: "",
-    company: "Codenza",
+    company: "Codnza",
     domain: "Web Development",
     location: "Jaipur, Rajasthan (Remote)",
     duration: "2 Months",
@@ -79,7 +79,7 @@ export default function AdminInternshipsPage() {
         toast.success("Internship added successfully!");
         setFormData({
           title: "",
-          company: "Codenza",
+          company: "Codnza",
           domain: "Web Development",
           location: "Jaipur, Rajasthan (Remote)",
           duration: "2 Months",

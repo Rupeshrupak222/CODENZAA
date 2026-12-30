@@ -274,7 +274,7 @@ function ChatbotPanel() {
         )}
         {messages.map((m, i) => (
           <div key={i} className={`p-2.5 rounded-xl text-xs ${m.role === "user" ? "bg-blue-50 border border-blue-200 text-[#2563eb] font-bold" : "bg-white border border-slate-200 text-slate-800 font-medium"}`}>
-            <strong>{m.role === "user" ? "You" : "Codenza AI"}:</strong> {m.text}
+            <strong>{m.role === "user" ? "You" : "Codnza AI"}:</strong> {m.text}
           </div>
         ))}
       </div>

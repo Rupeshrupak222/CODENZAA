@@ -97,7 +97,7 @@ function SignupWizardInner() {
           router.push(`/verify-otp?email=${encodeURIComponent(data.data.email)}`);
         } else {
           setAuth(data.data.user, data.data.token, data.data.refreshToken);
-          toast.success("Welcome to Codenza! 🚀");
+          toast.success("Welcome to Codnza! 🚀");
           router.push("/dashboard");
         }
       }

@@ -70,7 +70,7 @@ function LoginFormInner() {
       <CardHeader className="text-center pb-2">
         <CardTitle className="text-2xl font-black text-slate-900">Welcome back</CardTitle>
         <CardDescription className="text-xs text-slate-600 font-bold">
-          Sign in to your Codenza student account
+          Sign in to your Codnza student account
         </CardDescription>
       </CardHeader>
       <CardContent>

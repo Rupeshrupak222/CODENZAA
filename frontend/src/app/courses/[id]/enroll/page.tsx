@@ -206,7 +206,7 @@ export default function EnrollCheckoutPage() {
       key: orderData.keyId,
       amount: orderData.amount * 100,
       currency: orderData.currency,
-      name: feeSettings?.companyName || "Codenza",
+      name: feeSettings?.companyName || "Codnza",
       description: `Enrollment: ${domain?.title}`,
       order_id: orderData.orderId,
       prefill: {
@@ -457,7 +457,7 @@ export default function EnrollCheckoutPage() {
                       <span className="text-blue-600 font-semibold cursor-pointer">Terms of Use</span>{" "}
                       and{" "}
                       <span className="text-blue-600 font-semibold cursor-pointer">Privacy Policy</span>{" "}
-                      of CODENZA. <span className="text-red-500">*</span>
+                      of CODNZA. <span className="text-red-500">*</span>
                     </p>
                   </div>
 

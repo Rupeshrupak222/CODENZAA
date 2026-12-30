@@ -194,7 +194,7 @@ export default function AssignmentsPage() {
           key: keyId,
           amount: amount * 100,
           currency,
-          name: "Codenza",
+          name: "Codnza",
           description: "Certificate Fee — " + domainTitle,
           order_id: orderId,
           handler: async (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
@@ -460,7 +460,7 @@ export default function AssignmentsPage() {
           </h2>
           <p className="text-sm text-slate-600 mt-1 max-w-md mx-auto">
             {allApproved
-              ? "Congratulations! Pay now to get your verified certificate from Codenza."
+              ? "Congratulations! Pay now to get your verified certificate from Codnza."
               : "Your submissions are under review. Once all are approved, you can pay for your certificate."}
           </p>
           {allApproved && user?.taskPaymentStatus !== "paid" && user?.taskPaymentStatus !== "verified" && (

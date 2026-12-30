@@ -75,7 +75,7 @@ export default function CourseDetailPage() {
     });
 
     content += `\n${"=".repeat(50)}\n`;
-    content += `© Codenza - AI • Software • Solutions\n`;
+    content += `© Codnza - AI • Software • Solutions\n`;
     content += `Website: www.plusalphaintern.com\n`;
 
     const blob = new Blob([content], { type: "text/plain" });

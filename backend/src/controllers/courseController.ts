@@ -96,7 +96,7 @@ export const enrollByDomain = async (
         title: title || domainId,
         description: description || `Internship course: ${title || domainId}`,
         thumbnail: "/logo.jpeg",
-        instructor: "Codenza Team",
+        instructor: "Codnza Team",
         duration: duration || "4-6 weeks",
         level: "beginner",
         category: domainId, // Store domainId as category for lookup

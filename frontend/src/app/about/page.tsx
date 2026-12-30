@@ -82,7 +82,7 @@ export default function AboutPage() {
             Meet Our Founders
           </h2>
           <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 font-medium">
-            The visionary leaders driving Codenza&apos;s commitment to practical skill training, tech innovation, and career success across India.
+            The visionary leaders driving Codnza&apos;s commitment to practical skill training, tech innovation, and career success across India.
           </p>
         </div>
 
@@ -123,7 +123,7 @@ export default function AboutPage() {
                     </p>
                     <div className="mt-3 flex items-center justify-center sm:justify-start gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
                       <Building2 className="h-3.5 w-3.5 text-[#2563eb]" />
-                      Codenza • Jaipur, India
+                      Codnza • Jaipur, India
                     </div>
 
                     {/* Social Buttons */}

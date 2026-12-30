@@ -40,7 +40,7 @@ export const generateTaskPdf = (data: TaskPdfData): Promise<Buffer> => {
       }
 
       // Header
-      doc.fontSize(20).font("Helvetica-Bold").fillColor("#1e40af").text("CODENZA", { align: "center" });
+      doc.fontSize(20).font("Helvetica-Bold").fillColor("#1e40af").text("CODNZA", { align: "center" });
       doc.fontSize(9).font("Helvetica").fillColor("#64748b").text("Technology Solutions & Training", { align: "center" });
 
       doc.moveDown(0.5);
@@ -96,7 +96,7 @@ export const generateTaskPdf = (data: TaskPdfData): Promise<Buffer> => {
       doc.fontSize(9).font("Helvetica").fillColor("#475569");
       doc.text("  1. Complete the task as described above.");
       doc.text("  2. Push your code to a GitHub repository.");
-      doc.text("  3. Submit the repository URL on your Codenza dashboard.");
+      doc.text("  3. Submit the repository URL on your Codnza dashboard.");
       doc.text("  4. Ensure your submission is made before the deadline.");
       doc.text("  5. Admin will review and provide feedback.");
 
@@ -105,12 +105,12 @@ export const generateTaskPdf = (data: TaskPdfData): Promise<Buffer> => {
       // Footer
       doc.fontSize(10).font("Helvetica").fillColor("#1e293b").text("Best of luck!");
       doc.moveDown(0.3);
-      doc.fontSize(11).font("Helvetica-Bold").fillColor("#1e40af").text("Team Codenza");
+      doc.fontSize(11).font("Helvetica-Bold").fillColor("#1e40af").text("Team Codnza");
 
       doc.moveDown(2);
       doc.strokeColor("#e2e8f0").lineWidth(0.5).moveTo(55, doc.y).lineTo(doc.page.width - 55, doc.y).stroke();
       doc.moveDown(0.5);
-      doc.fontSize(8).font("Helvetica").fillColor("#94a3b8").text("This is an official task assignment from Codenza.", { align: "center" });
+      doc.fontSize(8).font("Helvetica").fillColor("#94a3b8").text("This is an official task assignment from Codnza.", { align: "center" });
       doc.text(`Generated on: ${new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}`, { align: "center" });
 
       doc.end();

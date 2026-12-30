@@ -13,14 +13,14 @@ const baseLayout = (content: string) => `
     <tr><td align="center">
       <table width="560" cellpadding="0" cellspacing="0" style="background:rgba(255,255,255,0.03);border:1px solid rgba(99,102,241,0.3);border-radius:16px;overflow:hidden;backdrop-filter:blur(10px);">
         <tr><td style="background:linear-gradient(135deg,${brandColor},#a855f7);padding:28px 32px;text-align:center;">
-          <h1 style="margin:0;color:#fff;font-size:22px;font-weight:700;">Codenza</h1>
+          <h1 style="margin:0;color:#fff;font-size:22px;font-weight:700;">Codnza</h1>
           <p style="margin:8px 0 0;color:rgba(255,255,255,0.85);font-size:13px;">AI • Software • Solutions</p>
         </td></tr>
         <tr><td style="padding:32px;color:#e4e4e7;font-size:15px;line-height:1.6;">
           ${content}
         </td></tr>
         <tr><td style="padding:20px 32px;border-top:1px solid rgba(255,255,255,0.08);text-align:center;">
-          <p style="margin:0;color:#71717a;font-size:12px;">© ${new Date().getFullYear()} Codenza · <a href="mailto:${supportEmail}" style="color:${brandColor};">${supportEmail}</a></p>
+          <p style="margin:0;color:#71717a;font-size:12px;">© ${new Date().getFullYear()} Codnza · <a href="mailto:${supportEmail}" style="color:${brandColor};">${supportEmail}</a></p>
         </td></tr>
       </table>
     </td></tr>
@@ -36,7 +36,7 @@ export const welcomeEmailHtml = (params: {
 }) =>
   baseLayout(`
     <h2 style="color:#fff;margin:0 0 16px;">Welcome aboard, ${params.name}! 🚀</h2>
-    <p>Your account on <strong style="color:${brandColor};">Codenza</strong> is ready. Here are your login details — keep this email safe.</p>
+    <p>Your account on <strong style="color:${brandColor};">Codnza</strong> is ready. Here are your login details — keep this email safe.</p>
     <table width="100%" style="margin:20px 0;background:rgba(99,102,241,0.12);border-radius:12px;border:1px solid rgba(99,102,241,0.25);">
       <tr><td style="padding:16px 20px;">
         <p style="margin:0 0 8px;color:#a1a1aa;font-size:12px;text-transform:uppercase;">Login Email</p>
@@ -110,7 +110,7 @@ export const offerLetterEmailHtml = (params: {
 
         <!-- Header -->
         <tr><td style="background:#1a237e;padding:28px 32px;text-align:center;">
-          <h1 style="margin:0;color:#ffffff;font-size:24px;font-weight:800;letter-spacing:0.5px;">CODENZA</h1>
+          <h1 style="margin:0;color:#ffffff;font-size:24px;font-weight:800;letter-spacing:0.5px;">CODNZA</h1>
           <p style="margin:6px 0 0;color:rgba(255,255,255,0.7);font-size:11px;letter-spacing:1.5px;">IT SOLUTIONS & TRAINING COMPANY</p>
         </td></tr>
 
@@ -121,7 +121,7 @@ export const offerLetterEmailHtml = (params: {
         <tr><td style="padding:32px 36px;color:#333333;font-size:14px;line-height:1.7;">
 
           <h2 style="color:#1a237e;font-size:18px;margin:0 0 6px;text-align:center;font-weight:800;">INTERNSHIP OFFER LETTER</h2>
-          <p style="text-align:center;color:#888;font-size:12px;margin:0 0 24px;">Congratulations! Internship Opportunity at Codenza</p>
+          <p style="text-align:center;color:#888;font-size:12px;margin:0 0 24px;">Congratulations! Internship Opportunity at Codnza</p>
 
           <p style="margin:0 0 20px;color:#555;">Date: <strong style="color:#111;">${params.startDate}</strong></p>
 
@@ -132,11 +132,11 @@ export const offerLetterEmailHtml = (params: {
           </p>
 
           <p style="margin:0 0 16px;color:#333;">
-            We are pleased to offer you the position of <strong>${domainTitle} Intern</strong> at <strong style="color:#1a237e;">Codenza IT Solutions & Training Company</strong>. Your selection is based on your qualifications, technical skills, learning attitude, and successful completion of our screening process.
+            We are pleased to offer you the position of <strong>${domainTitle} Intern</strong> at <strong style="color:#1a237e;">Codnza IT Solutions & Training Company</strong>. Your selection is based on your qualifications, technical skills, learning attitude, and successful completion of our screening process.
           </p>
 
           <p style="margin:0 0 16px;color:#333;">
-            At Codenza, we are committed to helping students and fresh graduates gain practical industry exposure through hands-on projects, mentorship, and professional training programs. We believe this internship will provide you with valuable experience to enhance your technical and professional skills.
+            At Codnza, we are committed to helping students and fresh graduates gain practical industry exposure through hands-on projects, mentorship, and professional training programs. We believe this internship will provide you with valuable experience to enhance your technical and professional skills.
           </p>
 
           <!-- Internship Details Table -->
@@ -181,14 +181,14 @@ export const offerLetterEmailHtml = (params: {
             <li>Opportunity for Future Collaboration Based on Performance.</li>
           </ul>
 
-          <!-- Why Codenza -->
-          <p style="margin:20px 0 10px;font-weight:700;color:#1a237e;font-size:15px;">Why Choose Codenza?</p>
+          <!-- Why Codnza -->
+          <p style="margin:20px 0 10px;font-weight:700;color:#1a237e;font-size:15px;">Why Choose Codnza?</p>
           <p style="margin:0 0 16px;color:#333;font-size:13px;line-height:1.7;">
-            Codenza IT Solutions & Training Company focuses on providing industry-relevant training and practical experience that helps students become job-ready professionals. Our programs are designed to strengthen technical knowledge, improve problem-solving abilities, and prepare candidates for future career opportunities in the IT industry.
+            Codnza IT Solutions & Training Company focuses on providing industry-relevant training and practical experience that helps students become job-ready professionals. Our programs are designed to strengthen technical knowledge, improve problem-solving abilities, and prepare candidates for future career opportunities in the IT industry.
           </p>
 
           <p style="margin:0 0 16px;color:#333;font-size:13px;line-height:1.7;">
-            We are excited to welcome you to the Codenza family and look forward to supporting your learning and professional growth.
+            We are excited to welcome you to the Codnza family and look forward to supporting your learning and professional growth.
           </p>
 
           <!-- Confirmation note -->
@@ -196,20 +196,20 @@ export const offerLetterEmailHtml = (params: {
             Please confirm your acceptance by logging into your dashboard. Your official Offer Letter PDF is attached to this email.
           </p>
 
-          <p style="margin:0 0 4px;color:#333;font-size:13px;">We wish you a productive and successful internship journey with Codenza.</p>
+          <p style="margin:0 0 4px;color:#333;font-size:13px;">We wish you a productive and successful internship journey with Codnza.</p>
 
           <hr style="border:none;border-top:1px solid #eee;margin:24px 0;" />
 
           <p style="margin:0;color:#333;font-size:13px;">Best Regards,</p>
           <p style="margin:4px 0 0;color:#1a237e;font-weight:700;font-size:13px;">HR Department</p>
-          <p style="margin:2px 0 0;color:#555;font-size:12px;">Codenza IT Solutions & Training Company</p>
+          <p style="margin:2px 0 0;color:#555;font-size:12px;">Codnza IT Solutions & Training Company</p>
           <p style="margin:8px 0 0;color:#1a237e;font-style:italic;font-size:11px;">"Empowering Students Through Skills, Innovation & Industry Experience."</p>
 
         </td></tr>
 
         <!-- Footer -->
         <tr><td style="padding:16px 32px;background:#f5f7fa;border-top:1px solid #e5e7eb;text-align:center;">
-          <p style="margin:0;color:#999;font-size:10px;">© ${new Date().getFullYear()} Codenza IT Solutions & Training | MSME Registered | Jaipur, Rajasthan, India</p>
+          <p style="margin:0;color:#999;font-size:10px;">© ${new Date().getFullYear()} Codnza IT Solutions & Training | MSME Registered | Jaipur, Rajasthan, India</p>
           <p style="margin:3px 0 0;color:#999;font-size:10px;">This is an official communication. Please do not share.</p>
         </td></tr>
 

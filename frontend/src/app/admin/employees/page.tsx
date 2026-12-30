@@ -28,7 +28,7 @@ export default function AdminEmployeesPage() {
     },
     {
       id: "emp_2",
-      name: "Codenza Staff Admin",
+      name: "Codnza Staff Admin",
       email: "admin@codenza.com",
       role: "Platform Administrator",
       department: "Administration",

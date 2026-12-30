@@ -48,7 +48,7 @@ export const getMyCoursePayments = async (
             title: domainId,
             description: `Internship course: ${domainId}`,
             thumbnail: "/logo.jpeg",
-            instructor: "Codenza Team",
+            instructor: "Codnza Team",
             duration: "4-6 weeks",
             level: "beginner",
             category: domainId,

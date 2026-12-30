@@ -38,7 +38,7 @@ export function AuthLayout({ children, title, subtitle }: AuthLayoutProps) {
                 <span className="pai-brand-text">real internships</span>
               </h1>
               <p className="mt-4 text-base sm:text-lg font-bold text-slate-700 max-w-md leading-relaxed">
-                Join thousands of students building portfolios, earning certificates, and landing offers through Codenza.
+                Join thousands of students building portfolios, earning certificates, and landing offers through Codnza.
               </p>
             </div>
             <ul className="space-y-4">
@@ -53,7 +53,7 @@ export function AuthLayout({ children, title, subtitle }: AuthLayoutProps) {
             </ul>
           </div>
 
-          <p className="text-xs text-slate-600 font-bold">© {new Date().getFullYear()} Codenza. All rights reserved.</p>
+          <p className="text-xs text-slate-600 font-bold">© {new Date().getFullYear()} Codnza. All rights reserved.</p>
         </motion.div>
 
         {/* Right panel — form */}

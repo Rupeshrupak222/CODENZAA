@@ -3,7 +3,7 @@ import { User } from "../models/User";
 
 const ADMIN_EMAIL = "admin@plusalphaintern.com";
 const ADMIN_PASSWORD = "Admin@123456";
-const ADMIN_NAME = "Codenza Admin";
+const ADMIN_NAME = "Codnza Admin";
 
 export async function ensureAdminUser(): Promise<void> {
   const hashed = await bcrypt.hash(ADMIN_PASSWORD, 12);

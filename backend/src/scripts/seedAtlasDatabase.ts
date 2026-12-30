@@ -12,7 +12,7 @@ import { DomainTask } from "../models/DomainTask.js";
 
 const ADMIN_EMAIL = "admin@codenza.com";
 const ADMIN_PASSWORD = "Admin@123456";
-const ADMIN_NAME = "Codenza Admin";
+const ADMIN_NAME = "Codnza Admin";
 
 async function seedAtlasDatabase() {
   const uri = process.env.MONGODB_URI;
@@ -62,21 +62,21 @@ async function seedAtlasDatabase() {
       registrationFeePercent: 0,
       taskFeePercent: 100,
       currency: "INR",
-      companyName: "Codenza",
+      companyName: "Codnza",
       supportEmail: "rupeshrupak609@gmail.com",
       supportPhone: "+91 8292244709",
       address: "Jaipur, Rajasthan, India",
       razorpayEnabled: false,
       upiId: "",
-      upiPayeeName: "Codenza",
+      upiPayeeName: "Codnza",
       paymentInstructions: "Pay via UPI, then submit your transaction ID for admin verification.",
     });
     console.log("✅ SiteSettings collection initialized on MongoDB Atlas");
   } else {
-    settings.companyName = "Codenza";
+    settings.companyName = "Codnza";
     settings.supportEmail = "rupeshrupak609@gmail.com";
     settings.supportPhone = "+91 8292244709";
-    settings.upiPayeeName = "Codenza";
+    settings.upiPayeeName = "Codnza";
     await settings.save();
     console.log("✅ SiteSettings collection updated on MongoDB Atlas");
   }
@@ -121,7 +121,7 @@ async function seedAtlasDatabase() {
   const sampleInternships = [
     {
       title: "Full Stack Web Development Internship",
-      company: "Codenza",
+      company: "Codnza",
       domain: "Web Development",
       location: "Jaipur, India (Remote)",
       duration: "2 Months",
@@ -135,7 +135,7 @@ async function seedAtlasDatabase() {
     },
     {
       title: "AI & Machine Learning Engineering Internship",
-      company: "Codenza",
+      company: "Codnza",
       domain: "AI & Data Science",
       location: "Jaipur, India (Remote)",
       duration: "2 Months",
@@ -149,7 +149,7 @@ async function seedAtlasDatabase() {
     },
     {
       title: "React Native & Flutter Mobile Development Internship",
-      company: "Codenza",
+      company: "Codnza",
       domain: "Mobile Development",
       location: "Jaipur, India (Remote)",
       duration: "2 Months",

@@ -12,7 +12,7 @@ export function HowItWorks() {
             How it works
           </p>
           <h2 className="pai-section-title mt-2">
-            <span className="pai-brand-text">Codenza</span> Journey
+            <span className="pai-brand-text">Codnza</span> Journey
           </h2>
           <p className="mx-auto mt-3 max-w-xl pai-subtext">
             Register free, learn with mentors, pay only when you submit your final task

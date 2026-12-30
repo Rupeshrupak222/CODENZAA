@@ -3,8 +3,8 @@ import { SITE_CONFIG } from "@/data/site-content";
 import { FileText, CheckCircle2, ShieldAlert, Award, Gavel, Mail } from "lucide-react";
 
 export const metadata = {
-  title: "Terms & Conditions | Codenza",
-  description: "Terms and conditions governing the use of Codenza platform, internship registration, task submission, certification, and placement assistance.",
+  title: "Terms & Conditions | Codnza",
+  description: "Terms and conditions governing the use of Codnza platform, internship registration, task submission, certification, and placement assistance.",
 };
 
 export default function TermsPage() {
@@ -90,7 +90,7 @@ export default function TermsPage() {
               <Gavel className="h-5 w-5 text-[#2563eb]" /> 4. Intellectual Property & Governing Law
             </h2>
             <p className="text-xs sm:text-sm text-slate-700 font-semibold">
-              All branding, course curricula, platform interfaces, and logos are the intellectual property of Codenza. These Terms are governed by and construed in accordance with the laws of India, under the exclusive jurisdiction of the courts in Jaipur, Rajasthan.
+              All branding, course curricula, platform interfaces, and logos are the intellectual property of Codnza. These Terms are governed by and construed in accordance with the laws of India, under the exclusive jurisdiction of the courts in Jaipur, Rajasthan.
             </p>
           </section>
 

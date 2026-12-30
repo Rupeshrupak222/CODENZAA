@@ -3,8 +3,8 @@ import { SITE_CONFIG } from "@/data/site-content";
 import { ShieldCheck, Mail, Phone, Lock, Eye, FileText, Database } from "lucide-react";
 
 export const metadata = {
-  title: "Privacy Policy | Codenza",
-  description: "Comprehensive Privacy Policy for Codenza explaining data collection, security, usage, and user rights.",
+  title: "Privacy Policy | Codnza",
+  description: "Comprehensive Privacy Policy for Codnza explaining data collection, security, usage, and user rights.",
 };
 
 export default function PrivacyPage() {

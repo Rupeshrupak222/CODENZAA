@@ -45,7 +45,7 @@ export function TrustSection() {
             Student-First Career Support
           </p>
           <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
-            Why Students & Colleges Trust Codenza
+            Why Students & Colleges Trust Codnza
           </h3>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-600 font-medium">
             Powered by <strong className="text-[#2563eb] font-black">{SITE_CONFIG.poweredBy}</strong> — structured industry programs, UGC degree counseling, and 100% placement support.

@@ -85,7 +85,7 @@ export default function AdminMailSenderPage() {
             <div className="space-y-1.5">
               <label className="text-xs font-extrabold text-slate-800 block">Email Subject</label>
               <Input
-                placeholder="Subject line (e.g. Codenza Internship Task Evaluation Update)"
+                placeholder="Subject line (e.g. Codnza Internship Task Evaluation Update)"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 className="rounded-xl border-slate-300 bg-slate-50 text-xs font-semibold focus:border-[#2563eb]"

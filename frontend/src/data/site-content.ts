@@ -1,17 +1,17 @@
 import { INTERNSHIP_DOMAINS } from "./internship-domains";
 
 export const SITE_CONFIG = {
-  name: "Codenza",
-  shortName: "Codenza",
-  logoSrc: "/codenza.jpeg",
+  name: "Codnza",
+  shortName: "Codnza",
+  logoSrc: "/codnza.jpeg",
   tagline: "AI • Software • Solutions",
   heroSubtitle:
-    "Codenza empowers students and professionals to build production-ready portfolios, master AI & software engineering, and launch high-impact tech careers.",
-  poweredBy: "Codenza",
+    "Codnza empowers students and professionals to build production-ready portfolios, master AI & software engineering, and launch high-impact tech careers.",
+  poweredBy: "Codnza",
   msmeNote: "AI & Software Solutions — Jaipur, Rajasthan",
   udyamNumber: "",
   disclaimer:
-    "Codenza is an AI & Software Solutions platform offering online technical courses, internships, placement assistance, and verifiable certificates for your academic and corporate records.",
+    "Codnza is an AI & Software Solutions platform offering online technical courses, internships, placement assistance, and verifiable certificates for your academic and corporate records.",
   email: "rupeshrupak609@gmail.com",
   supportEmail: "rupeshrupak609@gmail.com",
   phone: "+91 8292244709",
@@ -312,7 +312,7 @@ export const TRUSTED_COMPANIES = [
 export const ABOUT_SECTIONS = [
   {
     title: "Empowering Next-Gen Tech Talent",
-    body: "Codenza is a premier AI, software solutions, and career operating system platform designed to equip students, freshers, and professionals with hands-on technical skills, portfolio projects, and corporate placement connections.",
+    body: "Codnza is a premier AI, software solutions, and career operating system platform designed to equip students, freshers, and professionals with hands-on technical skills, portfolio projects, and corporate placement connections.",
   },
   {
     title: "Industry Aligned & Modern Tech Stack",
@@ -330,7 +330,7 @@ export const FOUNDERS = [
     role: "Founder & CEO",
     title: "Chief Executive Officer & Visionary Lead",
     image: "/founders/pawan.png",
-    bio: "Pawan founded Codenza with a clear vision: to revolutionize practical technical education and software solutions in India by creating an ecosystem where every student gets hands-on experience, verifiable credentials, and direct career placement opportunities.",
+    bio: "Pawan founded Codnza with a clear vision: to revolutionize practical technical education and software solutions in India by creating an ecosystem where every student gets hands-on experience, verifiable credentials, and direct career placement opportunities.",
     quote: "Our mission is to ensure no student is left behind due to lack of practical industry exposure. We build real skills for real tech careers.",
     highlights: [
       "Pioneered the 'Pay on Final Task Submit' transparent learning model",
@@ -347,7 +347,7 @@ export const FOUNDERS = [
     role: "Co-Founder & CTO",
     title: "Chief Technology Officer & Product Lead",
     image: "/founders/rupesh.png",
-    bio: "Rupesh Kumar Rupak drives technology architecture, AI skill roadmaps, and digital platform development at Codenza. He focuses on building seamless dashboard experiences, automated verification tools, and cutting-edge learning workflows for thousands of enrolled interns.",
+    bio: "Rupesh Kumar Rupak drives technology architecture, AI skill roadmaps, and digital platform development at Codnza. He focuses on building seamless dashboard experiences, automated verification tools, and cutting-edge learning workflows for thousands of enrolled interns.",
     quote: "Technology should eliminate friction in learning. We craft intelligent, intuitive platforms that give students immediate feedback and industry-grade tools.",
     highlights: [
       "Architected the automated student dashboard, task submission, and verification engine",

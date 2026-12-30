@@ -21,22 +21,22 @@ const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim();
 export const metadata: Metadata = {
   ...(appUrl ? { metadataBase: new URL(appUrl) } : {}),
   title: {
-    default: "Codenza — AI • Software • Solutions",
-    template: "%s | Codenza",
+    default: "Codnza — AI • Software • Solutions",
+    template: "%s | Codnza",
   },
   description:
     "AI & Software Solutions platform. Project-based tech learning, internships, and verified certificates.",
-  keywords: ["codenza", "ai", "software", "solutions", "internships", "students", "courses", "certification"],
+  keywords: ["codnza", "ai", "software", "solutions", "internships", "students", "courses", "certification"],
   openGraph: {
-    title: "Codenza — AI • Software • Solutions",
+    title: "Codnza — AI • Software • Solutions",
     description: "Build your career with AI, software solutions, and structured online internships",
     type: "website",
-    images: [{ url: "/codenza.jpeg", width: 512, height: 512, alt: "Codenza" }],
+    images: [{ url: "/codnza.jpeg", width: 512, height: 512, alt: "Codnza" }],
   },
   icons: {
-    icon: [{ url: "/codenza.jpeg", type: "image/jpeg" }],
-    apple: [{ url: "/codenza.jpeg", type: "image/jpeg" }],
-    shortcut: "/codenza.jpeg",
+    icon: [{ url: "/codnza.jpeg", type: "image/jpeg" }],
+    apple: [{ url: "/codnza.jpeg", type: "image/jpeg" }],
+    shortcut: "/codnza.jpeg",
   },
 };
 

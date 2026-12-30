@@ -41,7 +41,7 @@ function CoursesContent() {
           {/* Header Banner */}
           <div className="text-center max-w-3xl mx-auto mb-10">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#ff9900]/30 bg-[#ff9900]/10 text-xs font-black text-[#ff7700] mb-3 shadow-sm">
-              <BookOpen className="h-4 w-4 text-[#ff9900]" /> Codenza Certified Courses
+              <BookOpen className="h-4 w-4 text-[#ff9900]" /> Codnza Certified Courses
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900">
               Explore Our Comprehensive <span className="text-[#ff7700]">Tech & Diploma Catalog</span>

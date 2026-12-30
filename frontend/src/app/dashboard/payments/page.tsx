@@ -114,7 +114,7 @@ export default function PaymentsPage() {
         key: keyId,
         amount: amount * 100,
         currency: currency || "INR",
-        name: "Codenza",
+        name: "Codnza",
         description: phase === "registration"
           ? "Course Registration Fee"
           : "Internship Task Submission Fee",

@@ -13,7 +13,7 @@ export function WhatYouGet() {
             Program Benefits
           </p>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
-            What You Get With Codenza
+            What You Get With Codnza
           </h2>
           <p className="mx-auto mt-2 max-w-2xl text-xs sm:text-sm text-slate-600 font-medium">
             Everything included from day one — no hidden upsells at registration

@@ -71,7 +71,7 @@ export function AdminSidebar({
             <span className="text-white font-black text-sm">C</span>
           </div>
           <div>
-            <p className="font-black text-slate-900 text-sm tracking-tight">Codenza</p>
+            <p className="font-black text-slate-900 text-sm tracking-tight">Codnza</p>
             <p className="text-[10px] font-semibold text-slate-400">Admin Panel</p>
           </div>
         </div>

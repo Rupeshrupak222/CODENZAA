@@ -1,4 +1,4 @@
-export const APP_NAME = "Codenza";
+export const APP_NAME = "Codnza";
 export const APP_TAGLINE = "AI • Software • Solutions";
 
 export const DOMAINS = [

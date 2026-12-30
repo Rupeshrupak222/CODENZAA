@@ -28,7 +28,7 @@ export default function AdminSentMailPage() {
         setSentMails([
           {
             _id: "mail_1",
-            title: "Welcome to Codenza Internship Cohort 2026",
+            title: "Welcome to Codnza Internship Cohort 2026",
             message: "All students registered for Web Development and AI tracks can access your task submission dashboard.",
             targetRole: "student",
             createdAt: new Date().toISOString(),

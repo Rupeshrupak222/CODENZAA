@@ -6,7 +6,7 @@ import { FRONTEND_URL } from "../config/runtime.js";
 
 const ADMIN_EMAIL = "admin@plusalphaintern.com";
 const ADMIN_PASSWORD = "Admin@123456";
-const ADMIN_NAME = "Codenza Admin";
+const ADMIN_NAME = "Codnza Admin";
 
 async function seedAdmin() {
   const uri = process.env.MONGODB_URI;
